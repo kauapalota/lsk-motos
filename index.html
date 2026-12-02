@@ -6,9 +6,33 @@
   <title>LSK Motos | Peças e acessórios para Honda CG em Colombo e Curitiba</title>
   <meta name="description" content="Carenagens, kit relação, faróis, setas LED, capacetes e intercomunicadores para CG Titan, Fan e Start. Retire em Colombo ou receba por motoboy em Curitiba e região.">
   <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <!-- TODO: confirme o domínio de produção em og:url e og:image -->
+  <meta property="og:url" content="https://kauapalota.github.io/lsk-motos/">
   <meta property="og:title" content="LSK Motos | Sua CG de volta pra rua">
   <meta property="og:description" content="Peças e acessórios para Honda CG com retirada em Colombo e entrega por motoboy.">
+  <meta property="og:image" content="https://kauapalota.github.io/lsk-motos/assets/carenagem.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/logo.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoPartsStore",
+    "name": "LSK Motos",
+    "description": "Peças e acessórios para Honda CG Titan, Fan e Start com retirada em Colombo e entrega por motoboy em Curitiba e região.",
+    "telephone": "+554195472199",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Colombo",
+      "addressRegion": "PR",
+      "addressCountry": "BR"
+    },
+    "areaServed": ["Colombo", "Curitiba"],
+    "sameAs": ["https://www.instagram.com/lskmotos/"]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +61,7 @@
 
   <style>
     /* Barra de rolagem minimalista */
-    html { background:#000; color-scheme:dark; }
+    html { background:#000; color-scheme:dark; overflow-x:clip; }
     ::-webkit-scrollbar { width:8px; height:8px; }
     ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background:#000; }
     ::-webkit-scrollbar-button { display:none; }
@@ -51,7 +75,8 @@
     .cromo { background-image:linear-gradient(180deg,#fff 18%,#dfe6f0 45%,#8794a8 58%,#f4f7fb 76%,#aab6c8); }
     .metal { background-image:linear-gradient(180deg,#cfe6ff 8%,#4da3ff 38%,#0b4fd1 62%,#3f95ff 88%); filter:drop-shadow(0 0 22px #1566ff80); }
     .logo-hero { mix-blend-mode:screen; }
-    .tinta { display:block; width:100%; height:56px; color:#2B7BFF; margin-top:-1px; }
+    .tinta { display:block; width:100%; height:36px; color:#2B7BFF; margin-top:-1px; }
+    @media (min-width: 640px) { .tinta { height:56px; } }
 
     .aurora { background:
       radial-gradient(60% 55% at 78% 30%, #1663ff55, transparent 70%),
@@ -108,7 +133,7 @@
   </style>
 </head>
 
-<body class="overflow-x-hidden bg-fundo font-sans text-[17px] leading-relaxed text-gelo antialiased">
+<body class="overflow-x-clip bg-fundo font-sans text-[17px] leading-relaxed text-gelo antialiased">
 
   <svg xmlns="http://www.w3.org/2000/svg" class="hidden">
     <symbol id="i-zap" viewBox="0 0 24 24">
@@ -127,10 +152,10 @@
   </a>
 
   <header class="sticky top-0 z-40 px-3 pt-3">
-    <div class="vidro mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full py-2 pl-2 pr-2">
-      <a href="#topo" class="flex items-center gap-3">
-        <span class="block h-11 w-11 overflow-hidden rounded-full bg-black"><img src="assets/logo.png" alt="" class="h-full w-full object-cover"></span>
-        <span class="display whitespace-nowrap text-lg">LSK Motos</span>
+    <div class="vidro mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-full py-2 pl-2 pr-2 sm:gap-3">
+      <a href="#topo" class="flex items-center gap-2.5 sm:gap-3">
+        <span class="block h-10 w-10 overflow-hidden rounded-full bg-black sm:h-11 sm:w-11"><img src="assets/logo.png" alt="" class="h-full w-full object-cover"></span>
+        <span class="display whitespace-nowrap text-base sm:text-lg">LSK Motos</span>
       </a>
       <nav class="hidden gap-8 text-[15px] font-medium text-nevoa md:flex" aria-label="Seções">
         <a class="hover:text-white" href="#categorias">Peças</a>
@@ -138,25 +163,40 @@
         <a class="hover:text-white" href="#como-comprar">Como comprar</a>
         <a class="hover:text-white" href="#contato">Contato</a>
       </nav>
-      <a class="rounded-full bg-gelo px-4 py-2.5 text-sm font-bold text-black hover:bg-zap"
-         href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+consultar+peças+para+minha+CG" target="_blank" rel="noopener">WhatsApp</a>
+      <div class="flex items-center gap-2">
+        <a class="rounded-full bg-gelo px-3.5 py-2 text-sm font-bold text-black hover:bg-zap sm:px-4 sm:py-2.5"
+           href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+consultar+peças+para+minha+CG.+Modelo/ano,+cor+e+freio+(disco+ou+tambor):" target="_blank" rel="noopener">WhatsApp</a>
+        <button id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu"
+                class="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-gelo hover:border-white/40 md:hidden">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
     </div>
+    <nav id="menu-mobile" aria-label="Menu mobile"
+         class="vidro mx-auto mt-2 hidden max-w-6xl flex-col gap-1 rounded-3xl p-3 text-[15px] font-medium text-nevoa md:hidden">
+      <a class="rounded-2xl px-4 py-2.5 hover:bg-white/10 hover:text-white" href="#categorias">Peças</a>
+      <a class="rounded-2xl px-4 py-2.5 hover:bg-white/10 hover:text-white" href="#ofertas">Ofertas</a>
+      <a class="rounded-2xl px-4 py-2.5 hover:bg-white/10 hover:text-white" href="#como-comprar">Como comprar</a>
+      <a class="rounded-2xl px-4 py-2.5 hover:bg-white/10 hover:text-white" href="#contato">Contato</a>
+    </nav>
   </header>
 
-  <main id="topo">
+  <main id="topo" class="overflow-x-clip">
 
     <section class="aurora -mt-[76px] pt-[76px]">
       <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-12 md:pt-20 lg:grid-cols-[1.15fr_.85fr] lg:pb-24">
         <div>
-          <img src="assets/logo.png" alt="LSK Motos" class="logo-hero -ml-2 -mt-4 mb-3 h-44 w-44 sm:h-52 sm:w-52">
-          <h1 class="display text-[2.35rem] sm:text-6xl lg:text-[3.9rem]"><span class="cromo">Sua CG de volta pra rua,</span> <span class="metal">sem esperar o frete dos Correios</span></h1>
+          <img src="assets/logo.png" alt="LSK Motos" width="132" height="132" class="logo-hero -ml-2 -mt-4 mb-3 h-32 w-32 sm:h-44 sm:w-44 md:h-52 md:w-52">
+          <h1 class="display text-[clamp(1.9rem,8vw,2.75rem)] sm:text-5xl lg:text-[3.9rem]"><span class="cromo">Sua CG de volta pra rua,</span> <span class="metal">sem esperar o frete dos Correios</span></h1>
           <p class="mt-6 max-w-lg text-lg text-nevoa">
             Peças e acessórios para Titan, Fan e Start a pronta-entrega em Colombo.
             Conferimos o modelo e o ano, e o motoboy leva até você.
           </p>
           <div class="mt-8 flex flex-col gap-3 sm:flex-row">
             <a class="btn-zap" target="_blank" rel="noopener"
-               href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+consultar+peças+para+minha+CG.+Modelo+e+ano:">
+               href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+consultar+peças+para+minha+CG.+Modelo/ano,+cor+e+freio+(disco+ou+tambor):">
               <svg class="h-6 w-6 shrink-0" aria-hidden="true"><use href="#i-zap"/></svg>
               Consultar minha peça
             </a>
@@ -170,16 +210,16 @@
         </div>
 
         <!-- Para trocar as fotos, substitua os arquivos em assets/ mantendo o nome -->
-        <div class="relative mx-auto w-full max-w-[440px]">
+        <div class="relative mx-auto mb-6 w-full max-w-[440px] lg:mb-0">
           <div class="absolute -inset-6 rounded-full bg-azul/30 blur-3xl" aria-hidden="true"></div>
           <div class="zoom relative ml-auto aspect-[3/4] w-[82%] rotate-2 overflow-hidden rounded-[2rem] border border-white/15 shadow-2xl shadow-black">
-            <img class="capa h-full w-full object-cover" src="assets/carenagem.jpg" alt="Carenagem azul e prata de Honda CG exposta na loja LSK Motos">
+            <img class="capa h-full w-full object-cover" src="assets/carenagem.jpg" width="216" height="287" fetchpriority="high" alt="Carenagem azul e prata de Honda CG exposta na loja LSK Motos">
           </div>
           <div class="absolute -bottom-6 left-0 w-[52%] -rotate-3 overflow-hidden rounded-3xl border border-white/20 bg-placa shadow-2xl shadow-black">
-            <img class="aspect-[5/4] w-full object-cover" src="assets/frente-cg-2025.jpg" alt="Frentes adaptadas modelo CG 2025/26">
-            <div class="px-4 py-3">
-              <span class="block text-[13px] font-medium text-nevoa">Frente adaptada</span>
-              <span class="preco block whitespace-nowrap text-xl">R$ 399,90</span>
+            <img class="aspect-[5/4] w-full object-cover" src="assets/frente-cg-2025.jpg" width="215" height="172" alt="Frentes adaptadas modelo CG 2025/26">
+            <div class="px-3.5 py-2.5 sm:px-4 sm:py-3">
+              <span class="block text-xs font-medium text-nevoa sm:text-[13px]">Frente adaptada</span>
+              <span class="preco block whitespace-nowrap text-lg sm:text-xl">R$ 399,90</span>
             </div>
           </div>
         </div>
@@ -225,8 +265,8 @@
     <section id="categorias" class="mx-auto max-w-6xl scroll-mt-24 px-4 pb-20 md:pb-28">
       <h2 class="display max-w-2xl text-4xl md:text-5xl">Tudo pra CG em um só balcão</h2>
 
-      <div class="mt-10 grid auto-rows-[250px] gap-4 md:grid-cols-3">
-        <a class="zoom group relative overflow-hidden rounded-3xl border border-linha md:row-span-2" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+consultar+carenagem+para+minha+CG.+Modelo,+ano+e+cor:">
+      <div class="mt-10 grid grid-cols-1 gap-4 md:auto-rows-[250px] md:grid-cols-3">
+        <a class="zoom group relative min-h-[260px] overflow-hidden rounded-3xl border border-linha md:row-span-2 md:min-h-0" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+consultar+carenagem+para+minha+CG.+Modelo/ano,+cor+e+freio+(disco+ou+tambor):">
           <img class="capa absolute inset-0 h-full w-full object-cover" src="assets/carenagem-cinza.jpg" alt="" loading="lazy">
           <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent"></div>
           <div class="absolute inset-x-0 bottom-0 p-6">
@@ -236,19 +276,19 @@
           </div>
         </a>
 
-        <a class="group flex flex-col justify-end rounded-3xl bg-azul p-6 text-black md:col-span-2" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+consultar+peças+de+transmissão+e+motor+para+minha+CG.+Modelo+e+ano:">
+        <a class="group flex min-h-[190px] flex-col justify-end rounded-3xl bg-azul p-6 text-black md:col-span-2 md:min-h-0" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+consultar+peças+de+transmissão+e+motor+para+minha+CG.+Modelo/ano+e+freio+(disco+ou+tambor):">
           <h3 class="display text-3xl md:text-4xl">Transmissão e motor</h3>
           <p class="mt-2 max-w-md font-medium">Coroa, pinhão e corrente de marca conhecida, como a Riffel, pra aguentar o corre diário.</p>
           <span class="mt-4 inline-block self-start rounded-full bg-black px-4 py-2 text-sm font-bold text-white group-hover:bg-zap group-hover:text-black">Consultar transmissão</span>
         </a>
 
-        <a class="group flex flex-col justify-end rounded-3xl border border-linha bg-placa p-6" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+consultar+capacetes,+viseiras+e+intercomunicadores">
+        <a class="group flex min-h-[190px] flex-col justify-end rounded-3xl border border-linha bg-placa p-6 md:min-h-0" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+consultar+capacetes,+viseiras+e+intercomunicadores">
           <h3 class="display text-2xl">Segurança e conexão</h3>
           <p class="mt-2 text-[15px] text-nevoa">Capacetes esportivos, viseiras e intercomunicadores.</p>
           <span class="mt-4 inline-block self-start rounded-full border border-white/25 px-4 py-2 text-sm font-bold group-hover:border-zap group-hover:bg-zap group-hover:text-black">Consultar capacetes</span>
         </a>
 
-        <a class="group flex flex-col justify-end rounded-3xl border border-azul/40 bg-gradient-to-br from-azul/30 to-placa p-6" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+consultar+farol,+setas+LED+e+acessórios+para+minha+CG.+Modelo+e+ano:">
+        <a class="group flex min-h-[190px] flex-col justify-end rounded-3xl border border-azul/40 bg-gradient-to-br from-azul/30 to-placa p-6 md:min-h-0" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+consultar+farol,+setas+LED+e+acessórios+para+minha+CG.+Modelo/ano,+cor+e+freio+(disco+ou+tambor):">
           <h3 class="display text-2xl">Estética e LED</h3>
           <p class="mt-2 text-[15px] text-gelo/80">Faróis, setas em LED e retrovisores pra um visual esportivo.</p>
           <span class="mt-4 inline-block self-start rounded-full border border-white/25 px-4 py-2 text-sm font-bold group-hover:border-zap group-hover:bg-zap group-hover:text-black">Consultar LED</span>
@@ -281,18 +321,21 @@
               <p class="mt-1 flex-1 text-sm text-slate-600">Frente, asas e rabeta. Titan, Fan e Start: informe ano e cor.</p>
               <p class="mt-4 text-sm text-slate-500">Valor por modelo</p>
               <p class="preco text-3xl">Sob consulta</p>
-              <a class="btn-zap mt-4" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+orçamento+do+kit+carenagem+completa.+Modelo,+ano+e+cor+da+minha+CG:">Pedir orçamento</a>
+              <a class="btn-zap mt-4" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+orçamento+do+kit+carenagem+completa.+Modelo/ano,+cor+e+freio+(disco+ou+tambor)+da+minha+CG:">Pedir orçamento</a>
             </div>
           </article>
 
           <article data-cat="transmissao" class="zoom flex flex-col overflow-hidden rounded-3xl bg-white text-black shadow-xl shadow-black/50">
-            <div class="aspect-square overflow-hidden bg-black"><img class="capa h-full w-full object-cover" src="assets/relacao-riffel.jpg" alt="Kit coroa, pinhão e corrente Riffel" loading="lazy"></div>
+            <div class="relative aspect-square overflow-hidden bg-black">
+              <img class="capa h-full w-full object-cover" src="assets/relacao-riffel.jpg" alt="Kit coroa, pinhão e corrente Riffel" loading="lazy">
+              <span class="absolute left-3 top-3 rounded-full bg-black/80 px-3 py-1 text-xs font-bold uppercase tracking-wide text-gelo backdrop-blur-sm">Pronta-entrega</span>
+            </div>
             <div class="flex flex-1 flex-col p-5">
               <h3 class="text-lg font-bold leading-snug">Kit relação Riffel</h3>
               <p class="mt-1 flex-1 text-sm text-slate-600">Resistência para o corre diário. A medida varia conforme a CG.</p>
               <p class="mt-4 text-sm text-slate-500">A partir de</p>
               <p class="preco text-3xl text-[#D50A10]">R$ 99,90</p>
-              <a class="btn-zap mt-4" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+o+kit+relação+Riffel+(a+partir+de+R$+99,90).+Modelo+e+ano+da+minha+CG:">Pedir kit relação</a>
+              <a class="btn-zap mt-4" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+o+kit+relação+Riffel+(a+partir+de+R$+99,90).+Modelo/ano+e+freio+(disco+ou+tambor):">Pedir kit relação</a>
             </div>
           </article>
 
@@ -308,13 +351,16 @@
           </article>
 
           <article data-cat="carenagens" class="zoom flex flex-col overflow-hidden rounded-3xl bg-white text-black shadow-xl shadow-black/50">
-            <div class="aspect-square overflow-hidden bg-black"><img class="capa h-full w-full object-cover" src="assets/frente-cg-2025.jpg" alt="Frentes adaptadas modelo CG 2025/26 com lâmpada H4" loading="lazy"></div>
+            <div class="relative aspect-square overflow-hidden bg-black">
+              <img class="capa h-full w-full object-cover" src="assets/frente-cg-2025.jpg" alt="Frentes adaptadas modelo CG 2025/26 com lâmpada H4" loading="lazy">
+              <span class="absolute left-3 top-3 rounded-full bg-azul px-3 py-1 text-xs font-bold uppercase tracking-wide text-black">Peça adaptada</span>
+            </div>
             <div class="flex flex-1 flex-col p-5">
               <h3 class="text-lg font-bold leading-snug">Frente CG 2025/26 H4</h3>
               <p class="mt-1 flex-1 text-sm text-slate-600">Peça adaptada. Mande o ano da moto para conferirmos a instalação.</p>
               <p class="mt-4 text-sm text-slate-500">Preço da peça</p>
               <p class="preco text-3xl text-[#D50A10]">R$ 399,90</p>
-              <a class="btn-zap mt-4" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+a+frente+adaptada+CG+2025/26+H4+(R$+399,90).+Ano+da+minha+moto:">Pedir frente</a>
+              <a class="btn-zap mt-4" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+a+frente+adaptada+CG+2025/26+H4+(R$+399,90).+Modelo/ano,+cor+e+freio+(disco+ou+tambor):">Pedir frente</a>
             </div>
           </article>
 
@@ -413,14 +459,60 @@
     <!-- ============ A — AÇÃO ============ -->
 
     <section class="px-3 pb-16">
-      <div class="mx-auto max-w-6xl rounded-[2.5rem] bg-gradient-to-br from-[#1b6fff] via-[#0a2f7a] to-[#060b17] px-5 py-16 text-center md:py-24">
-        <h2 class="display mx-auto max-w-3xl text-4xl md:text-6xl"><span class="cromo">A peça que está na prateleira pode sair hoje</span></h2>
-        <p class="mx-auto mt-5 max-w-xl text-lg text-gelo/85">O estoque para o mesmo dia é limitado ao que temos na loja. Confirme e garanta a sua antes da próxima saída.</p>
-        <a class="btn-zap pulsa mt-9 w-full text-lg sm:w-auto sm:px-10 sm:py-5" target="_blank" rel="noopener"
-           href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+consultar+o+estoque+para+hoje.+Peça,+modelo+e+ano+da+minha+CG:">
-          <svg class="h-7 w-7 shrink-0" aria-hidden="true"><use href="#i-zap"/></svg>
-          Consultar Estoque e Pedir no WhatsApp
-        </a>
+      <div class="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-linha bg-[radial-gradient(70%_60%_at_50%_0%,#0b46b845,#0A0E18_58%,#04060b)] px-5 py-12 text-center shadow-2xl shadow-black/80 md:rounded-[2.5rem] md:px-10 md:py-20">
+        <span class="relative inline-flex items-center gap-2 rounded-full border border-racing/40 bg-racing/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-gelo">
+          <span class="h-2 w-2 rounded-full bg-racing motion-safe:animate-ping"></span>
+          Estoque de giro rápido • Motoboy hoje
+        </span>
+
+        <h2 class="display relative mx-auto mt-5 max-w-3xl text-3xl sm:text-4xl md:text-5xl"><span class="cromo">A peça que está na prateleira pode sair hoje</span></h2>
+        <p class="relative mx-auto mt-4 max-w-xl text-base text-nevoa sm:text-lg">Escolha o modelo da sua CG e a peça desejada abaixo para abrir o WhatsApp com a mensagem pronta.</p>
+
+        <div class="relative mx-auto mt-8 max-w-2xl rounded-3xl border border-linha bg-fundo/80 p-4 text-left shadow-xl shadow-black/60 sm:p-6">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="cta-modelo" class="mb-2 block text-xs font-bold uppercase tracking-wider text-nevoa">Modelo da sua CG</label>
+              <div class="relative">
+                <select id="cta-modelo" class="w-full appearance-none rounded-2xl border border-linha bg-placa px-4 py-3.5 pr-10 text-[15px] font-semibold text-gelo transition focus:border-azul focus:outline-none focus:ring-2 focus:ring-azul/40">
+                  <option value="Honda CG 160 Titan">Honda CG 160 Titan</option>
+                  <option value="Honda CG 160 Fan">Honda CG 160 Fan</option>
+                  <option value="Honda CG 160 Start">Honda CG 160 Start</option>
+                  <option value="Honda CG 150 (Titan / Fan)">Honda CG 150 (Titan / Fan)</option>
+                  <option value="Honda CG 125 (Titan / Fan)">Honda CG 125 (Titan / Fan)</option>
+                  <option value="Outro modelo / ano de CG">Outro modelo / ano de CG</option>
+                </select>
+                <svg class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-nevoa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+            </div>
+
+            <div>
+              <label for="cta-peca" class="mb-2 block text-xs font-bold uppercase tracking-wider text-nevoa">Peça desejada</label>
+              <div class="relative">
+                <select id="cta-peca" class="w-full appearance-none rounded-2xl border border-linha bg-placa px-4 py-3.5 pr-10 text-[15px] font-semibold text-gelo transition focus:border-azul focus:outline-none focus:ring-2 focus:ring-azul/40">
+                  <option value="Kit carenagem completa">Kit carenagem completa</option>
+                  <option value="Frente adaptada CG 2025/26 H4">Frente adaptada CG 2025/26 H4</option>
+                  <option value="Kit relação Riffel">Kit relação Riffel</option>
+                  <option value="Paralama modelo 2025">Paralama modelo 2025</option>
+                  <option value="Aba de tanque Titan">Aba de tanque Titan</option>
+                  <option value="Lateral do farol Titan 160">Lateral do farol Titan 160</option>
+                  <option value="Pesos de guidão ATEC">Pesos de guidão ATEC</option>
+                  <option value="Farol, setas LED ou retrovisor">Farol, setas LED ou retrovisor</option>
+                  <option value="Capacete, viseira ou intercomunicador">Capacete, viseira ou intercomunicador</option>
+                  <option value="Outra peça ou acessório">Outra peça ou acessório</option>
+                </select>
+                <svg class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-nevoa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <a id="cta-zap" class="btn-zap pulsa mt-5 w-full text-base sm:text-lg" target="_blank" rel="noopener"
+             href="https://wa.me/554195472199?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20consultar%20estoque%20para%20hoje.%0AModelo%3A%20Honda%20CG%20160%20Titan%0APe%C3%A7a%3A%20Kit%20carenagem%20completa%0AAno%2C%20cor%20e%20freio%20(disco%20ou%20tambor)%3A">
+            <svg class="h-6 w-6 shrink-0 sm:h-7 sm:w-7" aria-hidden="true"><use href="#i-zap"/></svg>
+            Consultar Estoque e Pedir no WhatsApp
+          </a>
+        </div>
+
+        <p class="relative mt-5 text-sm text-nevoa">Retirada em Colombo e entrega por motoboy em Curitiba e região.</p>
       </div>
     </section>
   </main>
@@ -449,7 +541,7 @@
     <p class="mx-auto mt-10 max-w-6xl px-4 text-sm text-nevoa">Honda e CG são marcas da Honda. A LSK Motos é uma loja independente de peças e acessórios.</p>
   </footer>
 
-  <a class="fixed right-4 z-50 flex h-16 w-16 items-center justify-center rounded-full bg-zap text-black shadow-xl shadow-black/60 transition hover:scale-105"
+  <a class="fixed right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-zap text-black shadow-xl shadow-black/60 transition hover:scale-105 sm:h-16 sm:w-16"
      style="bottom: calc(1rem + env(safe-area-inset-bottom))" target="_blank" rel="noopener" aria-label="Falar com a LSK Motos no WhatsApp"
      href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+consultar+peças+para+minha+CG">
     <svg class="h-9 w-9" aria-hidden="true"><use href="#i-zap"/></svg>
@@ -584,6 +676,32 @@
           }
         });
       });
+    }
+
+    const menuBtn = document.getElementById('menu-btn');
+    const menuMobile = document.getElementById('menu-mobile');
+    if (menuBtn && menuMobile) {
+      const toggleMenu = (abrir) => {
+        const aberto = typeof abrir === 'boolean' ? abrir : menuMobile.classList.contains('hidden');
+        menuMobile.classList.toggle('hidden', !aberto);
+        menuMobile.classList.toggle('flex', aberto);
+        menuBtn.setAttribute('aria-expanded', String(aberto));
+      };
+      menuBtn.addEventListener('click', () => toggleMenu());
+      menuMobile.querySelectorAll('a').forEach(link => link.addEventListener('click', () => toggleMenu(false)));
+    }
+
+    const ctaModelo = document.getElementById('cta-modelo');
+    const ctaPeca = document.getElementById('cta-peca');
+    const ctaZap = document.getElementById('cta-zap');
+    if (ctaModelo && ctaPeca && ctaZap) {
+      const atualizarCtaZap = () => {
+        const msg = `Olá! Vim pelo site e quero consultar estoque para hoje.\nModelo: ${ctaModelo.value}\nPeça: ${ctaPeca.value}\nAno, cor e freio (disco ou tambor):`;
+        ctaZap.href = `https://wa.me/554195472199?text=${encodeURIComponent(msg)}`;
+      };
+      ctaModelo.addEventListener('change', atualizarCtaZap);
+      ctaPeca.addEventListener('change', atualizarCtaZap);
+      atualizarCtaZap();
     }
   </script>
   <script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>

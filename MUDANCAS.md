@@ -2,6 +2,11 @@
 
 A mais recente fica no topo.
 
+## 02/12/2026, vitormatheusrt (juntado na main por kauapalota)
+- Pull request #1: filtro por categoria na seção de ofertas.
+- Pull request #2: menu e ajustes no celular, nova chamada final com escolha de modelo e peça, selos em dois produtos, mensagens do WhatsApp pedindo o tipo de freio e dados para busca e compartilhamento.
+- Conflito resolvido mantendo as duas mudanças e as animações atuais.
+
 ## 02/12/2026, kauapalota
 - Regras de trabalho (`AGENTS.md`): os dois colaboradores agora fazem commit direto na `main`, sem Pull Request.
 
