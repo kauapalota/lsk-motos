@@ -287,8 +287,18 @@
         <h2 class="display text-4xl md:text-5xl"><span class="cromo">Direto da prateleira</span></h2>
         <p class="mt-4 max-w-xl text-gelo/80">Preços e estoque mudam. Confirme a disponibilidade antes de vir ou pedir a entrega.</p>
 
-        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <article class="zoom flex flex-col overflow-hidden rounded-3xl bg-white text-black shadow-xl shadow-black/50">
+        <div class="mt-7 flex flex-wrap items-center justify-between gap-3">
+          <div id="ofertas-filtros" class="flex flex-wrap gap-2" role="group" aria-label="Filtrar peças por categoria">
+            <button type="button" data-filtro="todos" aria-pressed="true" class="filtro-btn rounded-full border border-azul bg-azul px-4 py-2 text-sm font-bold text-black transition">Todos</button>
+            <button type="button" data-filtro="carenagens" aria-pressed="false" class="filtro-btn rounded-full border border-white/15 bg-placa/80 px-4 py-2 text-sm font-bold text-gelo transition hover:border-white/40">Carenagens</button>
+            <button type="button" data-filtro="transmissao" aria-pressed="false" class="filtro-btn rounded-full border border-white/15 bg-placa/80 px-4 py-2 text-sm font-bold text-gelo transition hover:border-white/40">Transmissão</button>
+            <button type="button" data-filtro="acessorios" aria-pressed="false" class="filtro-btn rounded-full border border-white/15 bg-placa/80 px-4 py-2 text-sm font-bold text-gelo transition hover:border-white/40">Acessórios</button>
+          </div>
+          <p id="ofertas-contagem" class="text-sm text-gelo/75">Mostrando 8 itens</p>
+        </div>
+
+        <div id="ofertas-grid" class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <article data-cat="carenagens" class="zoom flex flex-col overflow-hidden rounded-3xl bg-white text-black shadow-xl shadow-black/50">
             <div class="aspect-square overflow-hidden bg-black"><img class="capa h-full w-full object-cover" src="assets/carenagem.jpg" alt="Carenagem de Honda CG" loading="lazy"></div>
             <div class="flex flex-1 flex-col p-5">
               <h3 class="text-lg font-bold leading-snug">Kit carenagem completa CG</h3>
@@ -299,7 +309,7 @@
             </div>
           </article>
 
-          <article class="zoom flex flex-col overflow-hidden rounded-3xl bg-white text-black shadow-xl shadow-black/50">
+          <article data-cat="transmissao" class="zoom flex flex-col overflow-hidden rounded-3xl bg-white text-black shadow-xl shadow-black/50">
             <div class="aspect-square overflow-hidden bg-black"><img class="capa h-full w-full object-cover" src="assets/relacao-riffel.jpg" alt="Kit coroa, pinhão e corrente Riffel" loading="lazy"></div>
             <div class="flex flex-1 flex-col p-5">
               <h3 class="text-lg font-bold leading-snug">Kit relação Riffel</h3>
@@ -310,7 +320,7 @@
             </div>
           </article>
 
-          <article class="zoom flex flex-col overflow-hidden rounded-3xl bg-white text-black shadow-xl shadow-black/50">
+          <article data-cat="acessorios" class="zoom flex flex-col overflow-hidden rounded-3xl bg-white text-black shadow-xl shadow-black/50">
             <div class="aspect-square overflow-hidden bg-black"><img class="capa h-full w-full object-cover" src="assets/fone-capacete.jpg" alt="Fone Bluetooth ao lado de um capacete" loading="lazy"></div>
             <div class="flex flex-1 flex-col p-5">
               <h3 class="text-lg font-bold leading-snug">Fone Bluetooth para capacete</h3>
@@ -321,7 +331,7 @@
             </div>
           </article>
 
-          <article class="zoom flex flex-col overflow-hidden rounded-3xl bg-white text-black shadow-xl shadow-black/50">
+          <article data-cat="carenagens" class="zoom flex flex-col overflow-hidden rounded-3xl bg-white text-black shadow-xl shadow-black/50">
             <div class="aspect-square overflow-hidden bg-black"><img class="capa h-full w-full object-cover" src="assets/frente-cg-2025.jpg" alt="Frentes adaptadas modelo CG 2025/26 com lâmpada H4" loading="lazy"></div>
             <div class="flex flex-1 flex-col p-5">
               <h3 class="text-lg font-bold leading-snug">Frente CG 2025/26 H4</h3>
@@ -332,7 +342,7 @@
             </div>
           </article>
 
-          <article class="zoom flex flex-col overflow-hidden rounded-3xl bg-white text-black shadow-xl shadow-black/50">
+          <article data-cat="carenagens" class="zoom flex flex-col overflow-hidden rounded-3xl bg-white text-black shadow-xl shadow-black/50">
             <div class="aspect-square overflow-hidden bg-[radial-gradient(closest-side,#1b4fb5,#050914)] p-4"><img class="capa h-full w-full object-contain" src="assets/paralama.png" alt="Paralama modelo 2025" loading="lazy"></div>
             <div class="flex flex-1 flex-col p-5">
               <h3 class="text-lg font-bold leading-snug">Paralama modelo 2025</h3>
@@ -343,7 +353,7 @@
             </div>
           </article>
 
-          <article class="zoom flex flex-col overflow-hidden rounded-3xl bg-white text-black shadow-xl shadow-black/50">
+          <article data-cat="carenagens" class="zoom flex flex-col overflow-hidden rounded-3xl bg-white text-black shadow-xl shadow-black/50">
             <div class="aspect-square overflow-hidden bg-[radial-gradient(closest-side,#1b4fb5,#050914)] p-4"><img class="capa h-full w-full object-contain" src="assets/aba-tanque.png" alt="Aba de tanque Titan" loading="lazy"></div>
             <div class="flex flex-1 flex-col p-5">
               <h3 class="text-lg font-bold leading-snug">Aba de tanque Titan</h3>
@@ -354,7 +364,7 @@
             </div>
           </article>
 
-          <article class="zoom flex flex-col overflow-hidden rounded-3xl bg-white text-black shadow-xl shadow-black/50">
+          <article data-cat="carenagens" class="zoom flex flex-col overflow-hidden rounded-3xl bg-white text-black shadow-xl shadow-black/50">
             <div class="aspect-square overflow-hidden bg-[radial-gradient(closest-side,#1b4fb5,#050914)] p-4"><img class="capa h-full w-full object-contain" src="assets/bananinha.png" alt="Lateral do farol Titan 160" loading="lazy"></div>
             <div class="flex flex-1 flex-col p-5">
               <h3 class="text-lg font-bold leading-snug">Lateral do farol Titan 160</h3>
@@ -365,7 +375,7 @@
             </div>
           </article>
 
-          <article class="zoom flex flex-col overflow-hidden rounded-3xl bg-white text-black shadow-xl shadow-black/50">
+          <article data-cat="acessorios" class="zoom flex flex-col overflow-hidden rounded-3xl bg-white text-black shadow-xl shadow-black/50">
             <div class="aspect-square overflow-hidden bg-[radial-gradient(closest-side,#1b4fb5,#050914)] p-4"><img class="capa h-full w-full object-contain" src="assets/pesinho.png" alt="Pesos de guidão ATEC" loading="lazy"></div>
             <div class="flex flex-1 flex-col p-5">
               <h3 class="text-lg font-bold leading-snug">Pesos de guidão ATEC</h3>
@@ -617,6 +627,36 @@
         alvo.append(bloco);
       });
       alvo.classList.replace('hidden', 'grid');
+    }
+
+    const filtros = document.querySelectorAll('#ofertas-filtros .filtro-btn');
+    const cardsOferta = document.querySelectorAll('#ofertas-grid article[data-cat]');
+    const contagemOfertas = document.getElementById('ofertas-contagem');
+    if (filtros.length && cardsOferta.length) {
+      filtros.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.filtro;
+          let visiveis = 0;
+          cardsOferta.forEach(card => {
+            const mostrar = cat === 'todos' || card.dataset.cat === cat;
+            card.classList.toggle('hidden', !mostrar);
+            if (mostrar) visiveis++;
+          });
+          filtros.forEach(b => {
+            const ativo = b === btn;
+            b.setAttribute('aria-pressed', String(ativo));
+            b.classList.toggle('border-azul', ativo);
+            b.classList.toggle('bg-azul', ativo);
+            b.classList.toggle('text-black', ativo);
+            b.classList.toggle('border-white/15', !ativo);
+            b.classList.toggle('bg-placa/80', !ativo);
+            b.classList.toggle('text-gelo', !ativo);
+          });
+          if (contagemOfertas) {
+            contagemOfertas.textContent = visiveis === 1 ? 'Mostrando 1 item' : `Mostrando ${visiveis} itens`;
+          }
+        });
+      });
     }
   </script>
 </body>
