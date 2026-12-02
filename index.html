@@ -68,6 +68,28 @@
 
     .preco { font-stretch:112%; font-weight:850; letter-spacing:-.03em; }
 
+    /* Vitrine 3D: a peça gira com a rolagem e troca quando está de lado */
+    .cubo-trilho { height:520vh; }
+    .cubo-fixo { position:sticky; top:0; height:100vh; height:100svh; min-height:600px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.4rem; overflow:hidden; padding:5rem 1rem 2rem; }
+    .palco { position:relative; width:min(86vw, 520px); height:40svh; min-height:250px; perspective:1100px; }
+    .palco::before { content:''; position:absolute; inset:-8% -4%; background:radial-gradient(closest-side,#1663ff80,transparent); }
+    .palco::after { content:''; position:absolute; left:22%; right:22%; bottom:-14px; height:18px; border-radius:50%; background:#4da3ff; filter:blur(18px); opacity:.7; }
+    .peca { position:absolute; inset:0; z-index:1; transform-style:preserve-3d; will-change:transform; }
+    .peca img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; visibility:hidden; filter:drop-shadow(0 0 1px #9fd0ff) drop-shadow(0 0 18px #2b7bff66) drop-shadow(0 24px 24px #000); }
+    .peca img.ativa { visibility:visible; }
+
+    /* Linha do tempo que se desenha com a rolagem (ideia: vitrine de animações do canal Não Codei) */
+    .passos { position:relative; }
+    .passos .trilho { position:absolute; left:22px; top:24px; bottom:3.5rem; width:4px; border-radius:4px; background:#ffffff1a; }
+    .passos .cheio { width:100%; height:100%; border-radius:4px; background:linear-gradient(180deg,#2B7BFF 55%,#25D366); }
+    .marco { display:flex; gap:1.25rem; }
+    .marco + .marco { margin-top:6.5rem; }
+    .marco .bola { position:relative; z-index:1; display:flex; flex-shrink:0; align-items:center; justify-content:center; width:48px; height:48px; border-radius:50%; border:2px solid #2B7BFF; background:#2B7BFF; color:#000; font-size:1.15rem; box-shadow:0 0 26px -2px #2B7BFF; transition:background .3s, border-color .3s, color .3s, box-shadow .3s, transform .3s; }
+    .marco:last-child .bola { border-color:#25D366; background:#25D366; box-shadow:0 0 26px -2px #25D366; }
+    .marco .texto { transition:opacity .3s; }
+    .passos.anima .marco:not(.aceso) .bola { border-color:#ffffff33; background:#000; color:#9AA5B5; box-shadow:none; transform:scale(.88); }
+    .passos.anima .marco:not(.aceso) .texto { opacity:.35; }
+
     /* Faixa corrida de categorias */
     .faixa { display:flex; width:max-content; animation:correr 30s linear infinite; }
     @keyframes correr { to { transform:translateX(-50%) } }
@@ -83,7 +105,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior:auto }
       .faixa, .pulsa, .pulsa:hover { animation:none }
-      .btn-zap, .zoom img.capa { transition:none }
+      .btn-zap, .zoom img.capa, .marco .bola, .marco .texto { transition:none }
     }
   </style>
 </head>
@@ -238,6 +260,28 @@
 
     <!-- ============ D — DESEJO ============ -->
 
+    <!-- Vitrine 3D: a ordem das fotos segue a ordem da lista VITRINE no script -->
+    <section id="cubo" class="cubo-trilho" aria-label="Peças em destaque">
+      <div class="cubo-fixo">
+        <h2 class="display text-center text-3xl md:text-5xl"><span class="cromo">Role e gire as peças</span></h2>
+        <div class="palco">
+          <div class="peca">
+            <img class="ativa" src="assets/frente-vermelha.png" alt="Frente CG 2025 adaptada, vista de frente">
+            <img src="assets/frente-vermelha-lado.png" alt="Frente CG 2025 adaptada, vista de lado">
+            <img src="assets/aba-tanque.png" alt="Par de abas de tanque Titan">
+            <img src="assets/bananinha.png" alt="Par de carenagens laterais do farol">
+            <img src="assets/paralama.png" alt="Paralama dianteiro Plasmoto">
+            <img src="assets/pesinho.png" alt="Par de pesos de guidão ATEC">
+          </div>
+        </div>
+        <div class="flex max-w-md flex-col items-center text-center">
+          <h3 id="cubo-nome" class="display text-2xl">Frente CG 2025 adaptada</h3>
+          <p id="cubo-info" class="mt-2 min-h-[3.5rem] text-[15px] text-nevoa">Para anos anteriores. Cores sob encomenda.</p>
+          <a id="cubo-link" class="btn-zap mt-3" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+a+frente+CG+2025+adaptada.+Ano+e+cor+da+minha+moto:">Consultar preço desta peça</a>
+        </div>
+      </div>
+    </section>
+
     <section id="ofertas" class="scroll-mt-10 border-y border-linha bg-[radial-gradient(70%_60%_at_50%_0%,#0b46b8,#04102e_55%,#000)]">
       <div class="mx-auto max-w-6xl px-4 py-20 md:py-24">
         <h2 class="display text-4xl md:text-5xl"><span class="cromo">Direto da prateleira</span></h2>
@@ -287,6 +331,50 @@
               <a class="btn-zap mt-4" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+a+frente+adaptada+CG+2025/26+H4+(R$+399,90).+Ano+da+minha+moto:">Pedir frente</a>
             </div>
           </article>
+
+          <article class="zoom flex flex-col overflow-hidden rounded-3xl bg-white text-black shadow-xl shadow-black/50">
+            <div class="aspect-square overflow-hidden bg-[radial-gradient(closest-side,#1b4fb5,#050914)] p-4"><img class="capa h-full w-full object-contain" src="assets/paralama.png" alt="Paralama modelo 2025" loading="lazy"></div>
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="text-lg font-bold leading-snug">Paralama modelo 2025</h3>
+              <p class="mt-1 flex-1 text-sm text-slate-600">Start, Fan e Titan 160. Várias cores; confirme o ano.</p>
+              <p class="mt-4 text-sm text-slate-500">Preço</p>
+              <p class="preco text-3xl">Sob consulta</p>
+              <a class="btn-zap mt-4" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+o+paralama+modelo+2025.+Modelo,+ano+e+cor+da+minha+moto:">Pedir paralama</a>
+            </div>
+          </article>
+
+          <article class="zoom flex flex-col overflow-hidden rounded-3xl bg-white text-black shadow-xl shadow-black/50">
+            <div class="aspect-square overflow-hidden bg-[radial-gradient(closest-side,#1b4fb5,#050914)] p-4"><img class="capa h-full w-full object-contain" src="assets/aba-tanque.png" alt="Aba de tanque Titan" loading="lazy"></div>
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="text-lg font-bold leading-snug">Aba de tanque Titan</h3>
+              <p class="mt-1 flex-1 text-sm text-slate-600">Titan 160, Fan e Cargo, 2016 a 2024. Nova, similar à original.</p>
+              <p class="mt-4 text-sm text-slate-500">Preço</p>
+              <p class="preco text-3xl">Sob consulta</p>
+              <a class="btn-zap mt-4" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+a+aba+de+tanque.+Modelo,+ano+e+cor+da+minha+moto:">Pedir aba</a>
+            </div>
+          </article>
+
+          <article class="zoom flex flex-col overflow-hidden rounded-3xl bg-white text-black shadow-xl shadow-black/50">
+            <div class="aspect-square overflow-hidden bg-[radial-gradient(closest-side,#1b4fb5,#050914)] p-4"><img class="capa h-full w-full object-contain" src="assets/bananinha.png" alt="Lateral do farol Titan 160" loading="lazy"></div>
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="text-lg font-bold leading-snug">Lateral do farol Titan 160</h3>
+              <p class="mt-1 flex-1 text-sm text-slate-600">Vendida em par. A cor varia por modelo e ano.</p>
+              <p class="mt-4 text-sm text-slate-500">Preço</p>
+              <p class="preco text-3xl">Sob consulta</p>
+              <a class="btn-zap mt-4" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+o+par+de+laterais+do+farol+(bananinha).+Modelo,+ano+e+cor:">Pedir o par</a>
+            </div>
+          </article>
+
+          <article class="zoom flex flex-col overflow-hidden rounded-3xl bg-white text-black shadow-xl shadow-black/50">
+            <div class="aspect-square overflow-hidden bg-[radial-gradient(closest-side,#1b4fb5,#050914)] p-4"><img class="capa h-full w-full object-contain" src="assets/pesinho.png" alt="Pesos de guidão ATEC" loading="lazy"></div>
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="text-lg font-bold leading-snug">Pesos de guidão ATEC</h3>
+              <p class="mt-1 flex-1 text-sm text-slate-600">Par cromado que ajuda a reduzir a vibração.</p>
+              <p class="mt-4 text-sm text-slate-500">Preço</p>
+              <p class="preco text-3xl">Sob consulta</p>
+              <a class="btn-zap mt-4" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+o+par+de+pesos+de+guidão+ATEC.+Modelo+da+minha+moto:">Pedir pesos</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -310,23 +398,26 @@
     <section id="como-comprar" class="mx-auto grid max-w-6xl scroll-mt-24 gap-14 px-4 pb-20 md:pb-28 lg:grid-cols-2">
       <div>
         <h2 class="display text-4xl md:text-5xl">Três passos e a peça é sua</h2>
-        <ol class="relative mt-10 space-y-9 before:absolute before:bottom-6 before:left-6 before:top-6 before:w-px before:bg-gradient-to-b before:from-azul before:to-zap">
-          <li class="relative flex gap-5">
-            <span class="display flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-azul bg-fundo text-lg">1</span>
-            <div><h3 class="text-xl font-bold">Escolha a peça</h3><p class="text-nevoa">Veja os destaques ou diga o que quebrou. Uma foto já ajuda.</p></div>
-          </li>
-          <li class="relative flex gap-5">
-            <span class="display flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-azul bg-fundo text-lg">2</span>
-            <div><h3 class="text-xl font-bold">Valide no WhatsApp</h3><p class="text-nevoa">Informe modelo, ano e cor. Confirmamos compatibilidade, estoque e valor.</p></div>
-          </li>
-          <li class="relative flex gap-5">
-            <span class="display flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-zap text-lg text-black">3</span>
-            <div><h3 class="text-xl font-bold">Receba ou retire</h3><p class="text-nevoa">Motoboy até você em Curitiba e região, ou retirada em Colombo.</p></div>
-          </li>
-        </ol>
+        <div id="passos" class="passos mt-10">
+          <div class="trilho" aria-hidden="true"><div class="cheio"></div></div>
+          <ol>
+            <li class="marco">
+              <span class="bola display">1</span>
+              <div class="texto"><h3 class="text-xl font-bold">Escolha a peça</h3><p class="text-nevoa">Veja os destaques ou diga o que quebrou. Uma foto já ajuda.</p></div>
+            </li>
+            <li class="marco">
+              <span class="bola display">2</span>
+              <div class="texto"><h3 class="text-xl font-bold">Valide no WhatsApp</h3><p class="text-nevoa">Informe modelo, ano e cor. Confirmamos compatibilidade, estoque e valor.</p></div>
+            </li>
+            <li class="marco">
+              <span class="bola display">3</span>
+              <div class="texto"><h3 class="text-xl font-bold">Receba ou retire</h3><p class="text-nevoa">Motoboy até você em Curitiba e região, ou retirada em Colombo.</p></div>
+            </li>
+          </ol>
+        </div>
       </div>
 
-      <div class="space-y-3 self-end">
+      <div class="space-y-3 self-center">
         <details class="rounded-2xl border border-linha bg-placa"><summary class="flex cursor-pointer items-center justify-between gap-4 p-5 font-semibold">Quanto custa a entrega?</summary><p class="px-5 pb-5 text-nevoa">Depende do endereço. Mande seu bairro no WhatsApp e informamos o valor antes de fechar.</p></details>
         <details class="rounded-2xl border border-linha bg-placa"><summary class="flex cursor-pointer items-center justify-between gap-4 p-5 font-semibold">A peça serve na minha CG?</summary><p class="px-5 pb-5 text-nevoa">Conferimos pelo modelo, ano e cor. Peças adaptadas são avisadas como adaptadas.</p></details>
         <details class="rounded-2xl border border-linha bg-placa"><summary class="flex cursor-pointer items-center justify-between gap-4 p-5 font-semibold">Como funciona a garantia?</summary><p class="px-5 pb-5 text-nevoa">As peças são novas e têm garantia. Peça o prazo e as condições do item no atendimento.</p></details>
@@ -420,6 +511,84 @@
     }
     atualizarBarra();
     setInterval(atualizarBarra, 60000);
+
+    /* Linha do tempo: o traço cresce com a rolagem e cada passo acende quando ela chega */
+    (function () {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;   /* fica tudo aceso */
+      const passos = document.getElementById('passos');
+      const trilho = passos.querySelector('.trilho');
+      const cheio = passos.querySelector('.cheio');
+      const marcos = [...passos.querySelectorAll('.marco')];
+      const centro = m => { const r = m.querySelector('.bola').getBoundingClientRect(); return r.top + r.height / 2; };
+      let agendado = false;
+
+      function desenhar() {
+        agendado = false;
+        const inicio = centro(marcos[0]);
+        const tamanho = centro(marcos[marcos.length - 1]) - inicio;
+        const linha = innerHeight * 0.65;        /* ponto da tela onde a linha "chega" */
+        const p = Math.min(1, Math.max(0, (linha - inicio) / tamanho));
+        trilho.style.height = tamanho + 'px';
+        trilho.style.bottom = 'auto';
+        cheio.style.clipPath = `inset(0 0 ${(1 - p) * 100}% 0)`;
+        marcos.forEach(m => m.classList.toggle('aceso', centro(m) <= linha + 1));
+      }
+      const pedir = () => { if (!agendado) { agendado = true; requestAnimationFrame(desenhar); } };
+      passos.classList.add('anima');
+      addEventListener('scroll', pedir, { passive: true });
+      addEventListener('resize', pedir);
+      addEventListener('load', pedir);
+      desenhar();
+    })();
+
+    /* Vitrine 3D: [nome, detalhes, mensagem do WhatsApp], na mesma ordem das fotos */
+    const FRENTE = ['Frente CG 2025 adaptada', 'Para anos anteriores. Cores sob encomenda.', 'Olá!+Vim+pelo+site+e+quero+a+frente+CG+2025+adaptada.+Ano+e+cor+da+minha+moto:'];
+    const VITRINE = [
+      FRENTE,
+      FRENTE,
+      ['Aba de tanque Titan', 'Titan 160, Fan e Cargo, de 2016 a 2024. Nova, similar à original.', 'Olá!+Vim+pelo+site+e+quero+a+aba+de+tanque.+Modelo,+ano+e+cor+da+minha+moto:'],
+      ['Lateral do farol Titan 160', 'Par (bananinha), direito e esquerdo. A cor varia por modelo e ano.', 'Olá!+Vim+pelo+site+e+quero+o+par+de+laterais+do+farol+(bananinha).+Modelo,+ano+e+cor:'],
+      ['Paralama modelo 2025', 'Para Start, Fan e Titan 160. Várias cores. Confirme seu ano.', 'Olá!+Vim+pelo+site+e+quero+o+paralama+modelo+2025.+Modelo,+ano+e+cor+da+minha+moto:'],
+      ['Pesos de guidão ATEC', 'Par cromado que ajuda a reduzir a vibração.', 'Olá!+Vim+pelo+site+e+quero+o+par+de+pesos+de+guidão+ATEC.+Modelo+da+minha+moto:']
+    ];
+    (function () {
+      const trilho = document.getElementById('cubo');
+      const peca = trilho.querySelector('.peca');
+      const fotos = peca.querySelectorAll('img');
+      const semMovimento = matchMedia('(prefers-reduced-motion: reduce)');
+      let atual = 0, agendado = false;
+
+      function girar() {
+        agendado = false;
+        const r = trilho.getBoundingClientRect();
+        const total = r.height - trilho.firstElementChild.offsetHeight;
+        const p = Math.min(1, Math.max(0, -r.top / total));
+        /* cada peça "descansa" um pouco antes de girar para a próxima */
+        const passo = p * (VITRINE.length - 1);
+        const base = Math.floor(passo);
+        const t = Math.min(1, Math.max(0, (passo - base - 0.2) / 0.6));
+        const volta = base + t * t * (3 - 2 * t);
+        const face = Math.round(volta);
+        const desvio = volta - face;                       /* de -0.5 a 0.5 */
+        const balanco = (passo - Math.round(passo)) * 24;  /* leve giro durante o descanso */
+        peca.style.transform = semMovimento.matches ? 'none'
+          : `rotateY(${desvio * -180 - balanco * (1 - Math.abs(desvio) * 2)}deg) scale(${1 - Math.abs(desvio) * 0.3})`;
+
+        if (face !== atual) {
+          fotos[atual].classList.remove('ativa');
+          fotos[face].classList.add('ativa');
+          atual = face;
+          const [nome, info, msg] = VITRINE[face];
+          document.getElementById('cubo-nome').textContent = nome;
+          document.getElementById('cubo-info').textContent = info;
+          document.getElementById('cubo-link').href = 'https://wa.me/554195472199?text=' + msg;
+        }
+      }
+      const pedir = () => { if (!agendado) { agendado = true; requestAnimationFrame(girar); } };
+      addEventListener('scroll', pedir, { passive: true });
+      addEventListener('resize', pedir);
+      girar();
+    })();
 
     if (FOTOS_CLIENTES.length) {
       const alvo = document.getElementById('fotos');
