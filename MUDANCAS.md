@@ -3,6 +3,9 @@
 A mais recente fica no topo.
 
 ## 02/12/2026, kauapalota
+- Regras de trabalho (`AGENTS.md`): os dois colaboradores agora fazem commit direto na `main`, sem Pull Request.
+
+## 02/12/2026, kauapalota
 - Removida a vitrine "Role e gire as peças" (seção `#cubo`).
 - Novas animações: rolagem suave (biblioteca Lenis), blocos que surgem ao rolar e profundidade nas fotos do topo.
 
