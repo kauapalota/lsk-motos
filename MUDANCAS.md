@@ -2,6 +2,10 @@
 
 A mais recente fica no topo.
 
+## 02/12/2026, kauapalota
+- Logo redesenhada em vetor (`assets/logo.svg` e `assets/logo-marca.svg`), com partículas e tinta sem borda circular. Trocada no topo, no menu, no rodapé e no ícone da aba.
+- Fotos do topo e das ofertas (`carenagem.jpg` e `frente-cg-2025.jpg`) trocadas por versões em alta resolução.
+
 ## 02/12/2026, vitormatheusrt (juntado na main por kauapalota)
 - Pull request #1: filtro por categoria na seção de ofertas.
 - Pull request #2: menu e ajustes no celular, nova chamada final com escolha de modelo e peça, selos em dois produtos, mensagens do WhatsApp pedindo o tipo de freio e dados para busca e compartilhamento.
