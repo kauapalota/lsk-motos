@@ -68,16 +68,6 @@
 
     .preco { font-stretch:112%; font-weight:850; letter-spacing:-.03em; }
 
-    /* Vitrine 3D: a peça gira com a rolagem e troca quando está de lado */
-    .cubo-trilho { height:520vh; }
-    .cubo-fixo { position:sticky; top:0; height:100vh; height:100svh; min-height:600px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.4rem; overflow:hidden; padding:5rem 1rem 2rem; }
-    .palco { position:relative; width:min(86vw, 520px); height:40svh; min-height:250px; perspective:1100px; }
-    .palco::before { content:''; position:absolute; inset:-8% -4%; background:radial-gradient(closest-side,#1663ff80,transparent); }
-    .palco::after { content:''; position:absolute; left:22%; right:22%; bottom:-14px; height:18px; border-radius:50%; background:#4da3ff; filter:blur(18px); opacity:.7; }
-    .peca { position:absolute; inset:0; z-index:1; transform-style:preserve-3d; will-change:transform; }
-    .peca img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; visibility:hidden; filter:drop-shadow(0 0 1px #9fd0ff) drop-shadow(0 0 18px #2b7bff66) drop-shadow(0 24px 24px #000); }
-    .peca img.ativa { visibility:visible; }
-
     /* Linha do tempo que se desenha com a rolagem (ideia: vitrine de animações do canal Não Codei) */
     .passos { position:relative; }
     .passos .trilho { position:absolute; left:22px; top:24px; bottom:3.5rem; width:4px; border-radius:4px; background:#ffffff1a; }
@@ -107,6 +97,14 @@
       .faixa, .pulsa, .pulsa:hover { animation:none }
       .btn-zap, .zoom img.capa, .marco .bola, .marco .texto { transition:none }
     }
+
+    /* Rolagem fluida e entrada suave dos blocos */
+    html.lenis, html.lenis body { height:auto; }
+    html.lenis { scroll-behavior:auto !important; }
+    .surge { opacity:0; translate:0 46px; scale:.975; filter:blur(8px); }
+    .surge.entrou { --curva:cubic-bezier(.16,1,.3,1); opacity:1; translate:0 0; scale:1; filter:blur(0);
+      transition:opacity 1s var(--curva) var(--atraso,0ms), translate 1.15s var(--curva) var(--atraso,0ms), scale 1.15s var(--curva) var(--atraso,0ms), filter .9s var(--curva) var(--atraso,0ms); }
+    @media (max-width: 767px) { .surge { filter:none; translate:0 32px; } .surge.entrou { filter:none; translate:0 0; } }
   </style>
 </head>
 
@@ -259,28 +257,6 @@
     </section>
 
     <!-- ============ D — DESEJO ============ -->
-
-    <!-- Vitrine 3D: a ordem das fotos segue a ordem da lista VITRINE no script -->
-    <section id="cubo" class="cubo-trilho" aria-label="Peças em destaque">
-      <div class="cubo-fixo">
-        <h2 class="display text-center text-3xl md:text-5xl"><span class="cromo">Role e gire as peças</span></h2>
-        <div class="palco">
-          <div class="peca">
-            <img class="ativa" src="assets/frente-vermelha.png" alt="Frente CG 2025 adaptada, vista de frente">
-            <img src="assets/frente-vermelha-lado.png" alt="Frente CG 2025 adaptada, vista de lado">
-            <img src="assets/aba-tanque.png" alt="Par de abas de tanque Titan">
-            <img src="assets/bananinha.png" alt="Par de carenagens laterais do farol">
-            <img src="assets/paralama.png" alt="Paralama dianteiro Plasmoto">
-            <img src="assets/pesinho.png" alt="Par de pesos de guidão ATEC">
-          </div>
-        </div>
-        <div class="flex max-w-md flex-col items-center text-center">
-          <h3 id="cubo-nome" class="display text-2xl">Frente CG 2025 adaptada</h3>
-          <p id="cubo-info" class="mt-2 min-h-[3.5rem] text-[15px] text-nevoa">Para anos anteriores. Cores sob encomenda.</p>
-          <a id="cubo-link" class="btn-zap mt-3" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+a+frente+CG+2025+adaptada.+Ano+e+cor+da+minha+moto:">Consultar preço desta peça</a>
-        </div>
-      </div>
-    </section>
 
     <section id="ofertas" class="scroll-mt-10 border-y border-linha bg-[radial-gradient(70%_60%_at_50%_0%,#0b46b8,#04102e_55%,#000)]">
       <div class="mx-auto max-w-6xl px-4 py-20 md:py-24">
@@ -541,55 +517,6 @@
       desenhar();
     })();
 
-    /* Vitrine 3D: [nome, detalhes, mensagem do WhatsApp], na mesma ordem das fotos */
-    const FRENTE = ['Frente CG 2025 adaptada', 'Para anos anteriores. Cores sob encomenda.', 'Olá!+Vim+pelo+site+e+quero+a+frente+CG+2025+adaptada.+Ano+e+cor+da+minha+moto:'];
-    const VITRINE = [
-      FRENTE,
-      FRENTE,
-      ['Aba de tanque Titan', 'Titan 160, Fan e Cargo, de 2016 a 2024. Nova, similar à original.', 'Olá!+Vim+pelo+site+e+quero+a+aba+de+tanque.+Modelo,+ano+e+cor+da+minha+moto:'],
-      ['Lateral do farol Titan 160', 'Par (bananinha), direito e esquerdo. A cor varia por modelo e ano.', 'Olá!+Vim+pelo+site+e+quero+o+par+de+laterais+do+farol+(bananinha).+Modelo,+ano+e+cor:'],
-      ['Paralama modelo 2025', 'Para Start, Fan e Titan 160. Várias cores. Confirme seu ano.', 'Olá!+Vim+pelo+site+e+quero+o+paralama+modelo+2025.+Modelo,+ano+e+cor+da+minha+moto:'],
-      ['Pesos de guidão ATEC', 'Par cromado que ajuda a reduzir a vibração.', 'Olá!+Vim+pelo+site+e+quero+o+par+de+pesos+de+guidão+ATEC.+Modelo+da+minha+moto:']
-    ];
-    (function () {
-      const trilho = document.getElementById('cubo');
-      const peca = trilho.querySelector('.peca');
-      const fotos = peca.querySelectorAll('img');
-      const semMovimento = matchMedia('(prefers-reduced-motion: reduce)');
-      let atual = 0, agendado = false;
-
-      function girar() {
-        agendado = false;
-        const r = trilho.getBoundingClientRect();
-        const total = r.height - trilho.firstElementChild.offsetHeight;
-        const p = Math.min(1, Math.max(0, -r.top / total));
-        /* cada peça "descansa" um pouco antes de girar para a próxima */
-        const passo = p * (VITRINE.length - 1);
-        const base = Math.floor(passo);
-        const t = Math.min(1, Math.max(0, (passo - base - 0.2) / 0.6));
-        const volta = base + t * t * (3 - 2 * t);
-        const face = Math.round(volta);
-        const desvio = volta - face;                       /* de -0.5 a 0.5 */
-        const balanco = (passo - Math.round(passo)) * 24;  /* leve giro durante o descanso */
-        peca.style.transform = semMovimento.matches ? 'none'
-          : `rotateY(${desvio * -180 - balanco * (1 - Math.abs(desvio) * 2)}deg) scale(${1 - Math.abs(desvio) * 0.3})`;
-
-        if (face !== atual) {
-          fotos[atual].classList.remove('ativa');
-          fotos[face].classList.add('ativa');
-          atual = face;
-          const [nome, info, msg] = VITRINE[face];
-          document.getElementById('cubo-nome').textContent = nome;
-          document.getElementById('cubo-info').textContent = info;
-          document.getElementById('cubo-link').href = 'https://wa.me/554195472199?text=' + msg;
-        }
-      }
-      const pedir = () => { if (!agendado) { agendado = true; requestAnimationFrame(girar); } };
-      addEventListener('scroll', pedir, { passive: true });
-      addEventListener('resize', pedir);
-      girar();
-    })();
-
     if (FOTOS_CLIENTES.length) {
       const alvo = document.getElementById('fotos');
       FOTOS_CLIENTES.forEach(src => {
@@ -618,6 +545,66 @@
       });
       alvo.classList.replace('hidden', 'grid');
     }
+  </script>
+  <script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
+  <script>
+    /* Fluidez: rolagem com inércia, blocos que surgem e leve profundidade no topo */
+    (function () {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      /* 1. Rolagem com inércia (no celular continua a rolagem natural do aparelho) */
+      if (window.Lenis) {
+        const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.95 });
+        const quadro = t => { lenis.raf(t); requestAnimationFrame(quadro); };
+        requestAnimationFrame(quadro);
+
+        document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+          const id = a.getAttribute('href').slice(1);
+          const alvo = document.getElementById(id);
+          if (!alvo) return;
+          e.preventDefault();
+          const margem = parseFloat(getComputedStyle(alvo).scrollMarginTop) || 0;
+          const destino = id === 'topo' ? 0 : alvo.getBoundingClientRect().top + scrollY - margem;
+          lenis.scrollTo(destino, { duration: 1.4, easing: t => 1 - Math.pow(1 - t, 4) });
+          history.pushState(null, '', '#' + id);
+        }));
+      }
+
+      /* 2. Blocos surgem em sequência quando chegam na tela */
+      if ('IntersectionObserver' in window) {
+        const todos = [...document.querySelectorAll([
+          'main > section.aurora > div > div:first-child > *',
+          'main > section.aurora > div > div:last-child',
+          'main h2', 'main h2 + p', 'main article', '#categorias > div > a',
+          'main > section > div.aurora', '#como-comprar details',
+          'main > section:last-of-type > div'
+        ].join(','))];
+        const blocos = todos.filter(el => !todos.some(outro => outro !== el && outro.contains(el)));
+        const olho = new IntersectionObserver(entradas => {
+          entradas.filter(e => e.isIntersecting || e.boundingClientRect.top < 0).forEach((e, i) => {
+            const el = e.target;
+            const atraso = Math.min(i, 5) * 95;
+            el.style.setProperty('--atraso', atraso + 'ms');
+            el.classList.add('entrou');
+            olho.unobserve(el);
+            /* ao terminar, o bloco volta ao normal para não atrapalhar os efeitos de passar o mouse */
+            setTimeout(() => { el.classList.remove('surge', 'entrou'); el.style.removeProperty('--atraso'); }, atraso + 1250);
+          });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        blocos.forEach(el => { el.classList.add('surge'); olho.observe(el); });
+      }
+
+      /* 3. No computador, as fotos do topo se movem em velocidades diferentes */
+      const fotos = document.querySelectorAll('main > section.aurora > div > div:last-child > div:not([aria-hidden])');
+      const telaGrande = matchMedia('(min-width: 1024px)');
+      let agendado = false;
+      function profundidade() {
+        agendado = false;
+        const y = telaGrande.matches ? Math.min(scrollY, 900) : 0;
+        fotos.forEach((foto, i) => { foto.style.translate = `0 ${y * (i ? -0.09 : 0.07)}px`; });
+      }
+      addEventListener('scroll', () => { if (!agendado) { agendado = true; requestAnimationFrame(profundidade); } }, { passive: true });
+    })();
   </script>
 </body>
 </html>
