@@ -8,6 +8,9 @@ A mais recente fica no topo.
 - Conflitos resolvidos mantendo a nova logo em vetor (`assets/logo.svg` e `assets/logo-marca.svg`) e as fotos em alta resolução do `kauapalota`.
 
 ## 02/12/2026, kauapalota
+- Logo mais nítida, com as mesmas cores: relevo nas bordas das letras e textura de metal desenhada em vetor.
+
+## 02/12/2026, kauapalota
 - Cores da logo (`assets/logo.svg` e `assets/logo-marca.svg`) refeitas a partir dos pixels da foto do perfil no Instagram: metal cinza das letras, degradê azul de MOTOS, contorno e respingos.
 
 ## 02/12/2026, kauapalota
