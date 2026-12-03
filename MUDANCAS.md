@@ -2,6 +2,11 @@
 
 A mais recente fica no topo.
 
+## 02/12/2026, vitormatheusrt
+- Ajuste de escala visual e responsividade no celular (`360px`–`430px`), mantendo o layout do desktop intacto.
+- Partes ajustadas em `index.html`: barra e cabeçalho mais compactos, logo/título/fotos da primeira dobra proporcionais, grade de ofertas em 2 colunas no celular com exibição inicial dos 4 primeiros produtos e botão "Ver mais", espaçamentos entre seções e linha do tempo reduzidos no mobile, e botões/ícone flutuante redimensionados.
+- Conflitos resolvidos mantendo a nova logo em vetor (`assets/logo.svg` e `assets/logo-marca.svg`) e as fotos em alta resolução do `kauapalota`.
+
 ## 02/12/2026, kauapalota
 - Cores da logo (`assets/logo.svg` e `assets/logo-marca.svg`) refeitas a partir dos pixels da foto do perfil no Instagram: metal cinza das letras, degradê azul de MOTOS, contorno e respingos.
 
