@@ -3,6 +3,12 @@
 A mais recente fica no topo.
 
 ## 02/12/2026, kauapalota
+- Primeira tela otimizada (estava travando):
+  - O Tailwind não roda mais no navegador: o CSS pronto fica em `assets/tailwind.css`, gerado a partir do `index.html` e do `tailwind.config.js`. Para gerar de novo, veja o `AGENTS.md`.
+  - As logos agora são imagens WebP leves, com o mesmo desenho: `logo-hero.webp` no topo, `logo-marca.webp` no menu e `logo.webp` no rodapé.
+  - As gotas animadas ficam em camada própria, e o brilho do pingo não usa mais filtro de desfoque.
+  - Os blocos continuam surgindo ao rolar, mas sem o desfoque animado.
+## 02/12/2026, kauapalota
 - Gotas da logo do topo animadas: escorrem, pingam e caem conforme a página desce, e voltam ao subir. A logo do topo agora é `assets/logo-hero.svg` (sem as gotas, que são desenhadas pelo script "Gotas da logo" no `index.html`). Desligado para quem prefere menos movimento.
 
 ## 02/12/2026, vitormatheusrt
