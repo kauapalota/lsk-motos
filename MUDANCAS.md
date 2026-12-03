@@ -2,6 +2,9 @@
 
 A mais recente fica no topo.
 
+## 02/12/2026, kauapalota
+- Gotas da logo do topo animadas: escorrem, pingam e caem conforme a página desce, e voltam ao subir. A logo do topo agora é `assets/logo-hero.svg` (sem as gotas, que são desenhadas pelo script "Gotas da logo" no `index.html`). Desligado para quem prefere menos movimento.
+
 ## 02/12/2026, vitormatheusrt
 - Ajuste de escala visual e responsividade no celular (`360px`–`430px`), mantendo o layout do desktop intacto.
 - Partes ajustadas em `index.html`: barra e cabeçalho mais compactos, logo/título/fotos da primeira dobra proporcionais, grade de ofertas em 2 colunas no celular com exibição inicial dos 4 primeiros produtos e botão "Ver mais", espaçamentos entre seções e linha do tempo reduzidos no mobile, e botões/ícone flutuante redimensionados.
