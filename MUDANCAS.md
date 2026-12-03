@@ -3,6 +3,9 @@
 A mais recente fica no topo.
 
 ## 02/12/2026, kauapalota
+- Cores da logo (`assets/logo.svg` e `assets/logo-marca.svg`) refeitas a partir dos pixels da foto do perfil no Instagram: metal cinza das letras, degradê azul de MOTOS, contorno e respingos.
+
+## 02/12/2026, kauapalota
 - Logo redesenhada em vetor (`assets/logo.svg` e `assets/logo-marca.svg`), com partículas e tinta sem borda circular. Trocada no topo, no menu, no rodapé e no ícone da aba.
 - Fotos do topo e das ofertas (`carenagem.jpg` e `frente-cg-2025.jpg`) trocadas por versões em alta resolução.
 
