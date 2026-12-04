@@ -190,7 +190,7 @@ if (ctaModelo && ctaPeca && ctaZap) {
   atualizarCtaZap();
 }
 
-/* Gotas da logo: a tinta escorre, pinga e cai conforme a página desce (e volta ao subir) */
+/* Gotas da logo: descer a página faz a tinta escorrer e pingar. Ao subir, nada volta para trás */
 (function () {
   const svg = document.getElementById('gotas-logo');
   if (!svg) return;
@@ -212,46 +212,162 @@ if (ctaModelo && ctaPeca && ctaZap) {
     /* cada gota tem o seu ritmo, para não pingarem todas juntas (frações da altura da logo) */
     return { x, y, c, w, fio, pingo, halo, ciclo: .5 + (i * .137) % .42, atraso: (i * .089) % .3 };
   });
-  function fio(g, comp) {
-    const { x, y, w } = g, f = y + comp, r = v => Math.round(v * 10) / 10;
-    g.fio.setAttribute('d', `M${r(x - w)},${y} C${r(x - w * .25)},${y + 18} ${r(x - w * .22)},${r(f - 40)} ${r(x - w * .42)},${r(f)} a${r(w * .45)},${r(w * .55)} 0 1 0 ${r(w * .84)},0 C${r(x + w * .22)},${r(f - 40)} ${r(x + w * .25)},${y + 18} ${r(x + w)},${y} Z`);
+  function fio(g, comp, w = g.w) {
+    const { x, y } = g, f = y + comp, r = v => Math.round(v * 10) / 10;
+    const a = Math.min(18, comp * .3), b = Math.min(40, comp * .5);
+    g.fio.setAttribute('d', `M${r(x - w)},${y} C${r(x - w * .25)},${r(y + a)} ${r(x - w * .22)},${r(f - b)} ${r(x - w * .42)},${r(f)} a${r(w * .45)},${r(w * .55)} 0 1 0 ${r(w * .84)},0 C${r(x + w * .22)},${r(f - b)} ${r(x + w * .25)},${r(y + a)} ${r(x + w)},${y} Z`);
   }
   gotas.forEach(g => fio(g, g.c));
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  let agendado = false;
-  function pinga() {
-    agendado = false;
-    const caixa = svg.getBoundingClientRect();
-    if (caixa.bottom < -400) return;         /* a logo já saiu da tela */
-    const altura = caixa.height, escala = caixa.width / 1700;
-    const desceu = scrollY;
-    gotas.forEach(g => {
-      const s = Math.max(0, desceu - g.atraso * altura);
-      const t = (s / (g.ciclo * altura)) % 1;
-      /* o fio para antes do título; só o pingo solto passa por cima do texto */
-      const maximo = Math.max(g.c, Math.min(g.c * 1.9, 1215 - g.y));
-      if (t < .62) {                         /* a tinta escorre e engorda */
-        const e = t / .62;
-        fio(g, g.c + (maximo - g.c) * e * e);
-        g.pingo.setAttribute('opacity', 0);
-        g.halo.setAttribute('opacity', 0);
-      } else {                               /* a gota se solta e cai */
-        const e = (t - .62) / .38;
-        fio(g, g.c + (maximo - g.c) * .15 * (1 - e));
-        const rx = Math.max(g.w * .8, 3.4 / escala), ry = rx * 1.2 * (1 + .55 * e);
-        g.pingo.setAttribute('rx', rx.toFixed(1));
-        g.pingo.setAttribute('ry', ry.toFixed(1));
-        g.pingo.setAttribute('cy', (g.y + maximo + rx + 40 * e + 700 * e * e).toFixed(1));
-        g.pingo.setAttribute('opacity', Math.max(0, 1 - e * 1.15).toFixed(2));
-        g.halo.setAttribute('rx', (rx * 2.6).toFixed(1));
-        g.halo.setAttribute('ry', (ry * 2.2).toFixed(1));
-        g.halo.setAttribute('cy', g.pingo.getAttribute('cy'));
-        g.halo.setAttribute('opacity', g.pingo.getAttribute('opacity'));
-      }
+  let ultimoY = Math.max(0, scrollY);
+
+  /* Na abertura da página (ver entrada-logo.js) a tinta escorre do zero, cada gota no seu ritmo */
+  const entrada = window.entradaLogo;
+  let entrando = !!entrada && !entrada.cancelada;
+  if (entrando) {
+    const pingam = [2, 6, 11];               /* estas soltam uma gota quando terminam de descer */
+    gotas.forEach(g => g.fio.setAttribute('opacity', 0));
+    const escorre = agora => {
+      const t = entrada.inicio === null ? 0 : (agora - entrada.inicio) / 1000;
+      let falta = entrada.inicio === null;
+      if (entrada.cancelada) falta = false;
+      gotas.forEach((g, i) => {
+        const dura = 1 + g.c / 260;
+        const p = entrada.cancelada ? 1 : Math.min(1, Math.max(0, (t - 1.35 - g.atraso * 2.2) / dura));
+        const desce = 1 - Math.pow(1 - p, 3);  /* líquido grosso: sai e vai parando */
+        g.fio.setAttribute('opacity', Math.min(1, p * 5));
+        fio(g, g.c * desce, g.w * (.45 + .55 * desce));
+        if (p < 1) falta = true;
+        if (!pingam.includes(i) || entrada.cancelada) return;
+        const q = (t - 1.35 - g.atraso * 2.2 - dura * .7) / .9;
+        const visivel = q > 0 && q < 1;
+        if (q < 1) falta = true;
+        [[g.pingo, 1, 1.25], [g.halo, 2.6, 2.7]].forEach(([el, lx, ly]) => {
+          el.setAttribute('opacity', visivel ? Math.min(1, q * 6, (1 - q) * 2).toFixed(2) : 0);
+          if (!visivel) return;
+          el.setAttribute('rx', (g.w * .7 * lx).toFixed(1));
+          el.setAttribute('ry', (g.w * .7 * ly * (1 + .4 * q)).toFixed(1));
+          el.setAttribute('cy', (g.y + g.c * desce + 260 * q * q).toFixed(1));
+        });
+      });
+      if (falta) return requestAnimationFrame(escorre);
+      entrando = false;
+      gotas.forEach(g => { fio(g, g.c); g.fio.setAttribute('opacity', 1); });
+      ultimoY = Math.max(0, scrollY);
+    };
+    requestAnimationFrame(escorre);
+  }
+
+  /* Depois da abertura. A rolagem para baixo só "puxa" a tinta; quem move é o relógio, que só anda
+     para a frente: o que se soltou termina de cair, e o fio balança até assentar. */
+  gotas.forEach((g, i) => Object.assign(g, {
+    p: 0,                      /* quanto o fio já esticou (0 a 1) */
+    pede: 0,                   /* esticada que a rolagem pediu e ainda falta acontecer */
+    espera: g.atraso,          /* para não começarem todas juntas */
+    ritmo: 1.1 + (i * .41) % 1,
+    recuo: 0, vel: 0,          /* balanço do fio depois que a gota se solta */
+    queda: -1, de: 0, raio: 0  /* gota solta: segundos caindo, altura de saída e tamanho */
+  }));
+  /* o fio para antes do título; só o pingo solto passa por cima do texto */
+  const maximo = g => Math.max(g.c, Math.min(g.c * 1.9, 1215 - g.y));
+  let rodando = false, antes = 0, naTela = true, escala = 1, juntas = 6;
+
+  function mostraPingo(g, opacidade, cy, estica) {
+    [[g.pingo, 1, 1], [g.halo, 2.6, 1.8]].forEach(([el, lx, ly]) => {
+      el.setAttribute('opacity', opacidade.toFixed(2));
+      if (!opacidade) return;
+      el.setAttribute('rx', (g.raio * lx).toFixed(1));
+      el.setAttribute('ry', (g.raio * 1.2 * estica * ly).toFixed(1));
+      el.setAttribute('cy', cy.toFixed(1));
     });
   }
-  addEventListener('scroll', () => { if (!agendado) { agendado = true; requestAnimationFrame(pinga); } }, { passive: true });
+
+  function quadro(agora) {
+    const dt = Math.min(.05, Math.max(0, (agora - antes) / 1000));
+    antes = agora;
+    let continua = false;
+    let caindo = gotas.filter(g => g.queda >= 0).length;
+    gotas.forEach(g => {
+      if (!g.p && !g.pede && !g.recuo && g.queda < 0) return;     /* parada: não redesenha */
+      const folga = maximo(g) - g.c;
+      /* gota já pesada cai sozinha, mesmo que a rolagem pare */
+      if (g.p > .65 && g.queda < 0) g.pede = Math.max(g.pede, 1 - g.p);
+      const passo = Math.min(g.pede, dt * g.ritmo, 1 - g.p);
+      g.p += passo;
+      g.pede -= passo;
+      if (g.p > .999 && g.queda < 0) {                            /* fio cheio */
+        if (caindo < juntas) {                                    /* solta a gota (poucas por vez) */
+          caindo++;
+          g.queda = 0;
+          g.raio = Math.max(g.w * .8, 3.4 / escala);
+          g.de = g.y + maximo(g) + g.raio * .5;
+          g.recuo = folga * .85;
+        } else {                                                  /* sem vaga: só encolhe, sem fila */
+          g.recuo = folga;
+          g.pede = 0;
+        }
+        g.vel = 0;
+        g.p = 0;
+      }
+      if (g.recuo || g.vel) {                                     /* mola: encolhe e balança */
+        g.vel += (-130 * g.recuo - 10 * g.vel) * dt;
+        g.recuo += g.vel * dt;
+        if (Math.abs(g.recuo) < .5 && Math.abs(g.vel) < 5) g.recuo = g.vel = 0;
+      }
+      fio(g, g.c + folga * g.p * g.p + g.recuo);
+      if (g.queda >= 0) {                                         /* gravidade */
+        g.queda += dt;
+        const q = g.queda;
+        if (q >= .95) {
+          g.queda = -1;
+          mostraPingo(g, 0);
+        } else {
+          mostraPingo(g, Math.min(1, (.95 - q) / .45), g.de + 60 * q + 900 * q * q, 1 + .7 * q);
+        }
+      }
+      if (g.pede > .001 || g.recuo || g.vel || g.queda >= 0 || g.p > .65) continua = true;
+      else g.pede = 0;
+    });
+    rodando = continua;
+    if (continua) requestAnimationFrame(quadro);
+  }
+
+  addEventListener('scroll', () => {
+    const y = Math.max(0, scrollY), desceu = y - ultimoY;
+    ultimoY = y;
+    if (entrando || !naTela || desceu <= 0) return;
+    const caixa = svg.getBoundingClientRect();
+    escala = caixa.width / 1700;
+    juntas = caixa.width < 360 ? 3 : 6;   /* menos no celular, para não cobrir o título */
+    gotas.forEach(g => {
+      let d = desceu / caixa.height;
+      const usa = Math.min(g.espera, d);
+      g.espera -= usa;
+      g.pede = Math.min(1.2, g.pede + (d - usa) / g.ciclo);
+    });
+    if (!rodando) {
+      rodando = true;
+      antes = performance.now();
+      requestAnimationFrame(quadro);
+    }
+  }, { passive: true });
+
+  /* com a logo fora da tela, tudo descansa: quando a pessoa volta, ela está calma */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      naTela = e.isIntersecting;
+      if (naTela || entrando) return;
+      gotas.forEach(g => {
+        g.p = g.pede = g.recuo = g.vel = 0;
+        g.queda = -1;
+        g.espera = g.atraso;
+        fio(g, g.c);
+        g.pingo.setAttribute('opacity', 0);
+        g.halo.setAttribute('opacity', 0);
+      });
+    }, { rootMargin: '300px 0px' }).observe(svg);
+  }
 })();
 
 /* Fluidez: rolagem com inércia, blocos que surgem e leve profundidade no topo */
@@ -285,7 +401,8 @@ if (ctaModelo && ctaPeca && ctaZap) {
       'main > section > div.aurora', '#como-comprar details',
       'main > section:last-of-type > div'
     ].join(','))];
-    const blocos = todos.filter(el => !todos.some(outro => outro !== el && outro.contains(el)));
+    /* a logo do topo tem a própria entrada (explosão, em estilo.css) */
+    const blocos = todos.filter(el => !el.classList.contains('logo-explode') && !todos.some(outro => outro !== el && outro.contains(el)));
     const olho = new IntersectionObserver(entradas => {
       entradas.filter(e => e.isIntersecting || e.boundingClientRect.top < 0).forEach((e, i) => {
         const el = e.target;

@@ -3,6 +3,10 @@
 A mais recente fica no topo.
 
 ## 04/12/2026, vitormatheusrt
+- As gotas da logo agora caem com gravidade ao descer a página e não "voltam" mais ao subir, como antes faziam (em `js/app.js`).
+- Entrada da logo do topo ao abrir o site: as letras chegam, a tinta se espalha de trás delas com respingos e depois escorre. Arquivos novos `js/entrada-logo.js`, `assets/logo-hero-letras.webp` e `logo-hero-tinta.webp` (também em `css/estilo.css`, `index.html` e `js/app.js`). Desligado para quem prefere menos movimento.
+
+## 04/12/2026, vitormatheusrt
 - Otimização de velocidade e LCP no celular (`index.html` e `assets/*.webp`):
   - Imagens do topo e ofertas convertidas para `.webp` leve (`carenagem.webp` 63 KB, `frente-cg-2025.webp` 31 KB, `paralama.webp` 30 KB, `aba-tanque.webp` 33 KB, `bananinha.webp` 27 KB, `pesinho.webp` 21 KB).
   - Adicionado `preload` das imagens principais do topo (`logo-hero.webp` e `carenagem.webp`) e carregamento não bloqueante da fonte `Archivo`.

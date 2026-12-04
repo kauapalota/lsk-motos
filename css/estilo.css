@@ -72,3 +72,23 @@ html.lenis { scroll-behavior:auto !important; }
 .surge.entrou { --curva:cubic-bezier(.16,1,.3,1); opacity:1; translate:0 0; scale:1;
   transition:opacity 1s var(--curva) var(--atraso,0ms), translate 1.15s var(--curva) var(--atraso,0ms), scale 1.15s var(--curva) var(--atraso,0ms); }
 @media (max-width: 767px) { .surge { translate:0 32px; } .surge.entrou { translate:0 0; } }
+
+/* Entrada da logo: o desenho da tinta está em js/entrada-logo.js; aqui ficam as letras e as trocas de camada */
+.logo-camada { display:none; position:absolute; pointer-events:none; }
+.logo-letras { inset:0; width:100%; height:100%; }
+.logo-tinta { left:-20%; top:-20%; width:140%; height:140%; }
+@media (prefers-reduced-motion: no-preference) {
+  /* escondida até o script assumir; se ele falhar, aparece sozinha em 3s */
+  .logo-explode > img:not(.logo-camada), .logo-explode > svg { animation:logo-surge .4s 3s both; }
+  .logo-explode.animando > .logo-camada { display:block; }
+  .logo-explode.animando > .logo-letras { will-change:transform, opacity;
+    animation:logo-letras .9s cubic-bezier(.22,1,.36,1) both, logo-impulso 1.1s .42s ease-in-out, logo-some .45s 2.35s forwards; }
+  .logo-explode.animando > .logo-tinta { animation:logo-some .45s 2.35s forwards; }
+  /* a logo original entra por cima no fim, sem corte */
+  .logo-explode.animando > img:not(.logo-camada) { animation:logo-surge .4s 2s both; }
+  .logo-explode.animando > svg, .logo-explode.pronta > svg, .logo-explode.pronta > img:not(.logo-camada) { animation:none; }
+}
+@keyframes logo-letras { from { opacity:0; transform:scale(1.18); } to { opacity:1; transform:scale(1); } }
+@keyframes logo-impulso { 0%, 100% { scale:1; } 28% { scale:1.035; } }
+@keyframes logo-surge { from { opacity:0 } to { opacity:1 } }
+@keyframes logo-some { to { opacity:0 } }
