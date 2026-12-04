@@ -2,6 +2,10 @@
 
 A mais recente fica no topo.
 
+## 04/12/2026, vitormatheusrt
+- Organização dos arquivos em estrutura de árvore: estilos personalizados separados em `css/estilo.css`, Tailwind compilado movido para `css/tailwind.css`, scripts movidos para `js/app.js` e pasta `assets/` mantida apenas para imagens.
+- Atualizados os caminhos em `index.html`, `ferramentas/gerar-css.ps1`, `tailwind.config.js` e `AGENTS.md`.
+
 ## 02/12/2026, kauapalota
 - Primeira tela otimizada (estava travando):
   - O Tailwind não roda mais no navegador: o CSS pronto fica em `assets/tailwind.css`, gerado a partir do `index.html` e do `tailwind.config.js`. Para gerar de novo, veja o `AGENTS.md`.

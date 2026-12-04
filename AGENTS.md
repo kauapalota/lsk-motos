@@ -6,10 +6,11 @@ A pessoa não precisa repetir estas regras. Uma mensagem curta, como "aumente o 
 
 ## O projeto
 - Landing page em um único `index.html`, com imagens em `assets/`.
-- O CSS do Tailwind já vem pronto em `assets/tailwind.css` (o site ficava travado gerando o CSS no navegador). Ele só tem as classes que o `index.html` usa hoje. Ao usar uma classe do Tailwind que ainda não aparece no `index.html`, ou ao mudar o `tailwind.config.js`, gere o arquivo de novo antes de testar:
-  - Com Node: `npx tailwindcss@3 -c tailwind.config.js -i ferramentas/entrada.css -o assets/tailwind.css --minify`
+- O CSS do Tailwind já vem pronto em `css/tailwind.css` (o site ficava travado gerando o CSS no navegador). Ele só tem as classes que o `index.html` usa hoje. Ao usar uma classe do Tailwind que ainda não aparece no `index.html`, ou ao mudar o `tailwind.config.js`, gere o arquivo de novo antes de testar:
+  - Com Node: `npx tailwindcss@3 -c tailwind.config.js -i ferramentas/entrada.css -o css/tailwind.css --minify`
   - No Windows, sem Node: `powershell -ExecutionPolicy Bypass -File ferramentas\gerar-css.ps1`
-- As logos do site são imagens WebP (`assets/logo-hero.webp`, `logo-marca.webp`, `logo.webp`). As gotas animadas da logo do topo são desenhadas pelo script "Gotas da logo" no `index.html`.
+- Os estilos personalizados ficam em `css/estilo.css` e os scripts em `js/app.js`.
+- As logos do site são imagens WebP (`assets/logo-hero.webp`, `logo-marca.webp`, `logo.webp`). As gotas animadas da logo do topo são desenhadas pelo script em `js/app.js`.
 - A `main` é o site publicado: https://kauapalota.github.io/lsk-motos/
 - `kauapalota` (dono) e `vitormatheusrt` (colaborador) fazem commit e push direto na `main`. Não é preciso criar ramificação nem Pull Request.
 

@@ -1,9 +1,9 @@
-# Gera assets/tailwind.css com todas as classes do Tailwind usadas no index.html.
+# Gera css/tailwind.css com todas as classes do Tailwind usadas no index.html.
 # Rode depois de usar uma classe nova do Tailwind ou de mudar o tailwind.config.js:
 #   powershell -ExecutionPolicy Bypass -File ferramentas\gerar-css.ps1
 # Usa o Microsoft Edge (Windows), sem precisar de Node.
 # Com Node instalado, o mesmo resultado sai de:
-#   npx tailwindcss@3 -c tailwind.config.js -i ferramentas/entrada.css -o assets/tailwind.css --minify
+#   npx tailwindcss@3 -c tailwind.config.js -i ferramentas/entrada.css -o css/tailwind.css --minify
 param([string]$Projeto = (Split-Path $PSScriptRoot -Parent))
 
 $edge = @("${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe", "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe") |
@@ -27,9 +27,9 @@ try {
   if (-not $css -or $css.Length -lt 5000) { throw 'O Tailwind nao gerou o CSS (sem internet?). Nada foi alterado.' }
   $css = [Net.WebUtility]::HtmlDecode($css)
   $cabeca = "/* Gerado por ferramentas/gerar-css.ps1 a partir do index.html e do tailwind.config.js. Nao edite a mao. */`n"
-  $saida = Join-Path $Projeto 'assets\tailwind.css'
+  $saida = Join-Path $Projeto 'css\tailwind.css'
   [IO.File]::WriteAllText($saida, $cabeca + $css.Trim() + "`n", (New-Object Text.UTF8Encoding $false))
-  "assets/tailwind.css gerado ($([Math]::Round((Get-Item $saida).Length / 1KB)) KB)."
+  "css/tailwind.css gerado ($([Math]::Round((Get-Item $saida).Length / 1KB)) KB)."
 } finally {
   Start-Sleep -Milliseconds 500
   Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue

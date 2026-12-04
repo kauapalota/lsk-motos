@@ -1,5 +1,5 @@
 // Cores e fonte do Tailwind usadas no site.
-// O CSS pronto fica em assets/tailwind.css: depois de mudar este arquivo ou de usar
+// O CSS pronto fica em css/tailwind.css: depois de mudar este arquivo ou de usar
 // uma classe do Tailwind nova no index.html, gere de novo (veja ferramentas/gerar-css.ps1).
 module.exports = {
   content: ['./index.html'],
