@@ -3,6 +3,11 @@
 A mais recente fica no topo.
 
 ## 04/12/2026, vitormatheusrt
+- Otimização de velocidade e LCP no celular (`index.html` e `assets/*.webp`):
+  - Imagens do topo e ofertas convertidas para `.webp` leve (`carenagem.webp` 63 KB, `frente-cg-2025.webp` 31 KB, `paralama.webp` 30 KB, `aba-tanque.webp` 33 KB, `bananinha.webp` 27 KB, `pesinho.webp` 21 KB).
+  - Adicionado `preload` das imagens principais do topo (`logo-hero.webp` e `carenagem.webp`) e carregamento não bloqueante da fonte `Archivo`.
+
+## 04/12/2026, vitormatheusrt
 - Organização dos arquivos em estrutura de árvore: estilos personalizados separados em `css/estilo.css`, Tailwind compilado movido para `css/tailwind.css`, scripts movidos para `js/app.js` e pasta `assets/` mantida apenas para imagens.
 - Atualizados os caminhos em `index.html`, `ferramentas/gerar-css.ps1`, `tailwind.config.js` e `AGENTS.md`.
 

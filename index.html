@@ -36,7 +36,10 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet"></noscript>
+  <link rel="preload" as="image" href="assets/logo-hero.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/carenagem.webp" fetchpriority="high">
 
 
 
@@ -101,7 +104,7 @@
             <svg id="gotas-logo" class="pointer-events-none absolute inset-0 h-full w-full" viewBox="-200 70 1700 1180" style="overflow:visible;will-change:transform" aria-hidden="true">
               <defs><linearGradient id="tinta-logo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1d3c"/><stop offset=".65" stop-color="#0c3673" stop-opacity=".95"/><stop offset="1" stop-color="#1860b8" stop-opacity=".9"/></linearGradient><radialGradient id="pingo-logo" cx=".4" cy=".35"><stop offset="0" stop-color="#4eaef3"/><stop offset=".6" stop-color="#1860b8"/><stop offset="1" stop-color="#0c3673"/></radialGradient><radialGradient id="halo-pingo"><stop offset="0" stop-color="#4eaef3" stop-opacity=".55"/><stop offset="1" stop-color="#2876ca" stop-opacity="0"/></radialGradient></defs>
             </svg>
-            <img src="assets/logo-hero.webp" alt="LSK Motos" width="1700" height="1180" fetchpriority="high" class="relative h-auto w-full" style="will-change:transform">
+            <img src="assets/logo-hero.webp" alt="LSK Motos" width="900" height="624" fetchpriority="high" class="relative h-auto w-full" style="will-change:transform">
           </div>
           <h1 class="display text-[clamp(1.65rem,7vw,2.35rem)] sm:text-5xl lg:text-[3.9rem]"><span class="cromo">Sua CG de volta pra rua,</span> <span class="metal">sem esperar o frete dos Correios</span></h1>
           <p class="mt-3 max-w-lg text-[15px] text-nevoa sm:mt-6 sm:text-lg">
@@ -127,10 +130,10 @@
         <div class="relative mx-auto mb-5 w-full max-w-[290px] sm:mb-6 sm:max-w-[440px] lg:mb-0">
           <div class="absolute -inset-6 rounded-full bg-azul/30 blur-3xl" aria-hidden="true"></div>
           <div class="zoom relative ml-auto aspect-[4/4.2] w-[82%] rotate-2 overflow-hidden rounded-[1.5rem] border border-white/15 shadow-2xl shadow-black sm:aspect-[3/4] sm:rounded-[2rem]">
-            <img class="capa h-full w-full object-cover" src="assets/carenagem.jpg" width="1080" height="1440" fetchpriority="high" alt="Carenagem azul e prata de Honda CG exposta na loja LSK Motos">
+            <img class="capa h-full w-full object-cover" src="assets/carenagem.webp" width="720" height="960" fetchpriority="high" alt="Carenagem azul e prata de Honda CG exposta na loja LSK Motos">
           </div>
           <div class="absolute -bottom-4 left-0 w-[52%] -rotate-3 overflow-hidden rounded-2xl border border-white/20 bg-placa shadow-2xl shadow-black sm:-bottom-6 sm:rounded-3xl">
-            <img class="aspect-[5/4] w-full object-cover" src="assets/frente-cg-2025.jpg" width="960" height="960" alt="Frentes adaptadas modelo CG 2025/26">
+            <img class="aspect-[5/4] w-full object-cover" src="assets/frente-cg-2025.webp" width="600" height="600" alt="Frentes adaptadas modelo CG 2025/26">
             <div class="px-3 py-2 sm:px-4 sm:py-3">
               <span class="block text-[11px] font-medium text-nevoa sm:text-[13px]">Frente adaptada</span>
               <span class="preco block whitespace-nowrap text-base sm:text-xl">R$ 399,90</span>
@@ -229,7 +232,7 @@
 
         <div id="ofertas-grid" class="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-5 lg:grid-cols-4">
           <article data-cat="carenagens" class="zoom flex flex-col overflow-hidden rounded-2xl bg-white text-black shadow-xl shadow-black/50 sm:rounded-3xl">
-            <div class="aspect-[4/3] overflow-hidden bg-black sm:aspect-square"><img class="capa h-full w-full object-cover" src="assets/carenagem.jpg" alt="Carenagem de Honda CG" loading="lazy"></div>
+            <div class="aspect-[4/3] overflow-hidden bg-black sm:aspect-square"><img class="capa h-full w-full object-cover" src="assets/carenagem.webp" alt="Carenagem de Honda CG" loading="lazy"></div>
             <div class="flex flex-1 flex-col p-3 sm:p-5">
               <h3 class="text-[15px] font-bold leading-snug sm:text-lg">Kit carenagem completa CG</h3>
               <p class="mt-1 flex-1 text-xs leading-snug text-slate-600 sm:text-sm sm:leading-relaxed">Frente, asas e rabeta. Titan, Fan e Start: informe ano e cor.</p>
@@ -266,7 +269,7 @@
 
           <article data-cat="carenagens" class="zoom flex flex-col overflow-hidden rounded-2xl bg-white text-black shadow-xl shadow-black/50 sm:rounded-3xl">
             <div class="relative aspect-[4/3] overflow-hidden bg-black sm:aspect-square">
-              <img class="capa h-full w-full object-cover" src="assets/frente-cg-2025.jpg" alt="Frentes adaptadas modelo CG 2025/26 com lâmpada H4" loading="lazy">
+              <img class="capa h-full w-full object-cover" src="assets/frente-cg-2025.webp" alt="Frentes adaptadas modelo CG 2025/26 com lâmpada H4" loading="lazy">
               <span class="absolute left-2 top-2 rounded-full bg-azul px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-black sm:left-3 sm:top-3 sm:px-3 sm:py-1 sm:text-xs">Peça adaptada</span>
             </div>
             <div class="flex flex-1 flex-col p-3 sm:p-5">
@@ -279,7 +282,7 @@
           </article>
 
           <article data-cat="carenagens" class="zoom flex flex-col overflow-hidden rounded-2xl bg-white text-black shadow-xl shadow-black/50 sm:rounded-3xl">
-            <div class="aspect-[4/3] overflow-hidden bg-[radial-gradient(closest-side,#1b4fb5,#050914)] p-2.5 sm:aspect-square sm:p-4"><img class="capa h-full w-full object-contain" src="assets/paralama.png" alt="Paralama modelo 2025" loading="lazy"></div>
+            <div class="aspect-[4/3] overflow-hidden bg-[radial-gradient(closest-side,#1b4fb5,#050914)] p-2.5 sm:aspect-square sm:p-4"><img class="capa h-full w-full object-contain" src="assets/paralama.webp" alt="Paralama modelo 2025" loading="lazy"></div>
             <div class="flex flex-1 flex-col p-3 sm:p-5">
               <h3 class="text-[15px] font-bold leading-snug sm:text-lg">Paralama modelo 2025</h3>
               <p class="mt-1 flex-1 text-xs leading-snug text-slate-600 sm:text-sm sm:leading-relaxed">Start, Fan e Titan 160. Várias cores; confirme o ano.</p>
@@ -290,7 +293,7 @@
           </article>
 
           <article data-cat="carenagens" class="zoom flex flex-col overflow-hidden rounded-2xl bg-white text-black shadow-xl shadow-black/50 sm:rounded-3xl">
-            <div class="aspect-[4/3] overflow-hidden bg-[radial-gradient(closest-side,#1b4fb5,#050914)] p-2.5 sm:aspect-square sm:p-4"><img class="capa h-full w-full object-contain" src="assets/aba-tanque.png" alt="Aba de tanque Titan" loading="lazy"></div>
+            <div class="aspect-[4/3] overflow-hidden bg-[radial-gradient(closest-side,#1b4fb5,#050914)] p-2.5 sm:aspect-square sm:p-4"><img class="capa h-full w-full object-contain" src="assets/aba-tanque.webp" alt="Aba de tanque Titan" loading="lazy"></div>
             <div class="flex flex-1 flex-col p-3 sm:p-5">
               <h3 class="text-[15px] font-bold leading-snug sm:text-lg">Aba de tanque Titan</h3>
               <p class="mt-1 flex-1 text-xs leading-snug text-slate-600 sm:text-sm sm:leading-relaxed">Titan 160, Fan e Cargo, 2016 a 2024. Nova, similar à original.</p>
@@ -301,7 +304,7 @@
           </article>
 
           <article data-cat="carenagens" class="zoom flex flex-col overflow-hidden rounded-2xl bg-white text-black shadow-xl shadow-black/50 sm:rounded-3xl">
-            <div class="aspect-[4/3] overflow-hidden bg-[radial-gradient(closest-side,#1b4fb5,#050914)] p-2.5 sm:aspect-square sm:p-4"><img class="capa h-full w-full object-contain" src="assets/bananinha.png" alt="Lateral do farol Titan 160" loading="lazy"></div>
+            <div class="aspect-[4/3] overflow-hidden bg-[radial-gradient(closest-side,#1b4fb5,#050914)] p-2.5 sm:aspect-square sm:p-4"><img class="capa h-full w-full object-contain" src="assets/bananinha.webp" alt="Lateral do farol Titan 160" loading="lazy"></div>
             <div class="flex flex-1 flex-col p-3 sm:p-5">
               <h3 class="text-[15px] font-bold leading-snug sm:text-lg">Lateral do farol Titan 160</h3>
               <p class="mt-1 flex-1 text-xs leading-snug text-slate-600 sm:text-sm sm:leading-relaxed">Vendida em par. A cor varia por modelo e ano.</p>
@@ -312,7 +315,7 @@
           </article>
 
           <article data-cat="acessorios" class="zoom flex flex-col overflow-hidden rounded-2xl bg-white text-black shadow-xl shadow-black/50 sm:rounded-3xl">
-            <div class="aspect-[4/3] overflow-hidden bg-[radial-gradient(closest-side,#1b4fb5,#050914)] p-2.5 sm:aspect-square sm:p-4"><img class="capa h-full w-full object-contain" src="assets/pesinho.png" alt="Pesos de guidão ATEC" loading="lazy"></div>
+            <div class="aspect-[4/3] overflow-hidden bg-[radial-gradient(closest-side,#1b4fb5,#050914)] p-2.5 sm:aspect-square sm:p-4"><img class="capa h-full w-full object-contain" src="assets/pesinho.webp" alt="Pesos de guidão ATEC" loading="lazy"></div>
             <div class="flex flex-1 flex-col p-3 sm:p-5">
               <h3 class="text-[15px] font-bold leading-snug sm:text-lg">Pesos de guidão ATEC</h3>
               <p class="mt-1 flex-1 text-xs leading-snug text-slate-600 sm:text-sm sm:leading-relaxed">Par cromado que ajuda a reduzir a vibração.</p>
