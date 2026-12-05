@@ -2,6 +2,9 @@
 
 A mais recente fica no topo.
 
+## 05/12/2026, kauapalota
+- Botão flutuante do Instagram ao lado do botão do WhatsApp, no canto inferior direito (`index.html` e `css/estilo.css`).
+
 ## 04/12/2026, vitormatheusrt
 - As gotas da logo agora caem com gravidade ao descer a página e não "voltam" mais ao subir, como antes faziam (em `js/app.js`).
 - Entrada da logo do topo ao abrir o site: as letras chegam, a tinta se espalha de trás delas com respingos e depois escorre. Arquivos novos `js/entrada-logo.js`, `assets/logo-hero-letras.webp` e `logo-hero-tinta.webp` (também em `css/estilo.css`, `index.html` e `js/app.js`). Desligado para quem prefere menos movimento.

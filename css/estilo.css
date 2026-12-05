@@ -28,6 +28,8 @@ html { background:#000; color-scheme:dark; overflow-x:clip; }
 @media (min-width: 640px) { .btn-zap { gap:.65rem; min-height:54px; padding:.9rem 1.6rem; font-size:inherit; } }
 @media (max-width: 639px) { #ofertas-grid .btn-zap { min-height:40px; padding:.5rem .75rem; font-size:.78rem; } }
 a:focus-visible, summary:focus-visible { outline:3px solid #2F8CFF; outline-offset:3px; }
+/* Botão flutuante do Instagram, com o degradê da marca */
+.btn-insta { background:radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%); }
 
 .zoom img.capa { transition:transform .5s cubic-bezier(.2,.7,.2,1); }
 .zoom:hover img.capa { transform:scale(1.06); }
