@@ -3,6 +3,13 @@
 A mais recente fica no topo.
 
 ## 05/12/2026, kauapalota
+- Faixa do topo com o mesmo texto, agora em azul-escuro combinando com o site.
+- Primeira tela ajustada à altura da janela, no computador e no celular (`index.html` e `css/estilo.css`).
+- Removidos o botão flutuante do Instagram e o botão "Ver clientes no Instagram". O link do Instagram fica no rodapé.
+- Rodapé refeito. Endereço, horário, formas de pagamento, razão social e CNPJ ainda estão com `XXX`, para a loja confirmar.
+- Os blocos da primeira tela surgem mesmo encostados na borda de baixo (`js/app.js`).
+
+## 05/12/2026, kauapalota
 - Botão flutuante do Instagram ao lado do botão do WhatsApp, no canto inferior direito (`index.html` e `css/estilo.css`).
 
 ## 04/12/2026, vitormatheusrt

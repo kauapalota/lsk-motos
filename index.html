@@ -49,7 +49,7 @@
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 
-<body class="overflow-x-clip bg-fundo font-sans text-[15px] leading-normal text-gelo antialiased sm:text-[17px] sm:leading-relaxed">
+<body class="com-faixa overflow-x-clip bg-fundo font-sans text-[15px] leading-normal text-gelo antialiased sm:text-[17px] sm:leading-relaxed">
 
   <svg xmlns="http://www.w3.org/2000/svg" class="hidden">
     <symbol id="i-zap" viewBox="0 0 24 24">
@@ -67,8 +67,8 @@
 
   <a id="barra" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+saber+a+próxima+saída+do+motoboy"
      target="_blank" rel="noopener"
-     class="flex items-center justify-center gap-2 bg-racing px-3 py-1.5 text-center text-xs font-bold leading-snug text-black sm:gap-2.5 sm:px-4 sm:py-2 sm:text-[13px]">
-    <span class="h-2 w-2 shrink-0 rounded-full bg-black motion-safe:animate-ping"></span>
+     class="faixa-topo flex items-center justify-center gap-2 px-3 py-1.5 text-center text-xs font-bold leading-snug sm:gap-2.5 sm:px-4 sm:py-2 sm:text-[13px]">
+    <span class="ponto h-2 w-2 shrink-0 rounded-full motion-safe:animate-ping"></span>
     <span id="barra-texto">Motoboy para Curitiba e Colombo: confirme no WhatsApp a saída de hoje.</span>
   </a>
 
@@ -103,10 +103,10 @@
 
   <main id="topo" class="overflow-x-clip">
 
-    <section class="aurora -mt-[76px] pt-[76px]">
-      <div class="mx-auto grid max-w-6xl items-center gap-7 px-4 pb-10 pt-5 sm:gap-12 sm:pb-16 sm:pt-12 md:pt-20 lg:grid-cols-[1.15fr_.85fr] lg:pb-24">
+    <section class="aurora heroi -mt-[76px] pt-[76px]">
+      <div class="heroi-grade mx-auto max-w-6xl px-4">
         <div>
-          <div class="logo-explode relative -mb-2 -ml-7 -mt-6 w-full max-w-[220px] sm:-mb-3 sm:-ml-16 sm:-mt-10 sm:max-w-[440px] lg:-ml-[76px] lg:-mt-14 lg:max-w-[500px]">
+          <div class="logo-explode heroi-logo relative">
             <!-- gotas da logo: desenhadas pelo script "Gotas da logo", escorrem com a rolagem -->
             <svg id="gotas-logo" class="pointer-events-none absolute inset-0 h-full w-full" viewBox="-200 70 1700 1180" style="overflow:visible;will-change:transform" aria-hidden="true">
               <defs><linearGradient id="tinta-logo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1d3c"/><stop offset=".65" stop-color="#0c3673" stop-opacity=".95"/><stop offset="1" stop-color="#1860b8" stop-opacity=".9"/></linearGradient><radialGradient id="pingo-logo" cx=".4" cy=".35"><stop offset="0" stop-color="#4eaef3"/><stop offset=".6" stop-color="#1860b8"/><stop offset="1" stop-color="#0c3673"/></radialGradient><radialGradient id="halo-pingo"><stop offset="0" stop-color="#4eaef3" stop-opacity=".55"/><stop offset="1" stop-color="#2876ca" stop-opacity="0"/></radialGradient></defs>
@@ -115,12 +115,12 @@
             <canvas class="logo-camada logo-tinta" aria-hidden="true"></canvas>
             <img class="logo-camada logo-letras" src="assets/logo-hero-letras.webp" alt="" width="900" height="624" aria-hidden="true">
           </div>
-          <h1 class="display text-[clamp(1.65rem,7vw,2.35rem)] sm:text-5xl lg:text-[3.9rem]"><span class="cromo">Sua CG de volta pra rua,</span> <span class="metal">sem esperar o frete dos Correios</span></h1>
-          <p class="mt-3 max-w-lg text-[15px] text-nevoa sm:mt-6 sm:text-lg">
+          <h1 class="display heroi-titulo"><span class="cromo">Sua CG de volta pra rua,</span> <span class="metal">sem esperar o frete dos Correios</span></h1>
+          <p class="heroi-texto max-w-lg text-nevoa">
             Peças e acessórios para Titan, Fan e Start a pronta-entrega em Colombo.
             Conferimos o modelo e o ano, e o motoboy leva até você.
           </p>
-          <div class="mt-5 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:gap-3">
+          <div class="heroi-botoes">
             <a class="btn-zap" target="_blank" rel="noopener"
                href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+consultar+peças+para+minha+CG.+Modelo/ano,+cor+e+freio+(disco+ou+tambor):">
               <svg class="h-5 w-5 shrink-0 sm:h-6 sm:w-6" aria-hidden="true"><use href="#i-zap"/></svg>
@@ -128,7 +128,7 @@
             </a>
             <a href="#ofertas" class="flex min-h-[44px] items-center justify-center rounded-full border border-white/20 px-5 text-sm font-semibold hover:border-white/60 sm:min-h-[54px] sm:px-6 sm:text-base">Ver preços</a>
           </div>
-          <ul class="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-[13px] font-medium sm:mt-9 sm:gap-x-6 sm:gap-y-3 sm:text-sm">
+          <ul class="heroi-lista flex flex-wrap font-medium">
             <li class="flex items-center gap-2"><span class="h-1.5 w-4 -skew-x-[30deg] bg-azul sm:w-5"></span>Pronta-entrega em Colombo</li>
             <li class="flex items-center gap-2"><span class="h-1.5 w-4 -skew-x-[30deg] bg-azul sm:w-5"></span>Motoboy para Curitiba e região</li>
             <li class="flex items-center gap-2"><span class="h-1.5 w-4 -skew-x-[30deg] bg-azul sm:w-5"></span>Peças novas com garantia</li>
@@ -136,13 +136,13 @@
         </div>
 
         <!-- Para trocar as fotos, substitua os arquivos em assets/ mantendo o nome -->
-        <div class="relative mx-auto mb-5 w-full max-w-[290px] sm:mb-6 sm:max-w-[440px] lg:mb-0">
+        <div class="heroi-fotos relative">
           <div class="absolute -inset-6 rounded-full bg-azul/30 blur-3xl" aria-hidden="true"></div>
-          <div class="zoom relative ml-auto aspect-[4/4.2] w-[82%] rotate-2 overflow-hidden rounded-[1.5rem] border border-white/15 shadow-2xl shadow-black sm:aspect-[3/4] sm:rounded-[2rem]">
+          <div class="heroi-foto zoom relative rotate-2 overflow-hidden rounded-[1.5rem] border border-white/15 shadow-2xl shadow-black sm:rounded-[2rem]">
             <img class="capa h-full w-full object-cover" src="assets/carenagem.webp" width="720" height="960" fetchpriority="high" alt="Carenagem azul e prata de Honda CG exposta na loja LSK Motos">
           </div>
-          <div class="absolute -bottom-4 left-0 w-[52%] -rotate-3 overflow-hidden rounded-2xl border border-white/20 bg-placa shadow-2xl shadow-black sm:-bottom-6 sm:rounded-3xl">
-            <img class="aspect-[5/4] w-full object-cover" src="assets/frente-cg-2025.webp" width="600" height="600" alt="Frentes adaptadas modelo CG 2025/26">
+          <div class="heroi-cartao -rotate-3 overflow-hidden rounded-2xl border border-white/20 bg-placa shadow-2xl shadow-black sm:rounded-3xl">
+            <img class="w-full object-cover" src="assets/frente-cg-2025.webp" width="600" height="600" alt="Frentes adaptadas modelo CG 2025/26">
             <div class="px-3 py-2 sm:px-4 sm:py-3">
               <span class="block text-[11px] font-medium text-nevoa sm:text-[13px]">Frente adaptada</span>
               <span class="preco block whitespace-nowrap text-base sm:text-xl">R$ 399,90</span>
@@ -354,9 +354,7 @@
         <div id="depoimentos" class="mt-4 hidden gap-4 md:grid-cols-3"></div>
 
         <div class="mt-6 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:gap-3">
-          <a class="btn-zap" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Quero+mandar+a+foto+da+minha+CG+com+peças+da+LSK">Mandar foto da minha CG</a>
-          <a class="flex min-h-[44px] items-center justify-center rounded-full border border-white/20 px-5 text-sm font-semibold hover:border-white/60 sm:min-h-[54px] sm:px-6 sm:text-base" href="https://www.instagram.com/lskmotos/" target="_blank" rel="noopener">Ver clientes no Instagram</a>
-        </div>
+          <a class="btn-zap" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Quero+mandar+a+foto+da+minha+CG+com+peças+da+LSK">Mandar foto da minha CG</a>        </div>
       </div>
     </section>
 
@@ -450,41 +448,62 @@
     </section>
   </main>
 
-  <footer id="contato" class="border-t border-linha pb-24 pt-10 sm:pb-28 sm:pt-14">
-    <div class="mx-auto grid max-w-6xl gap-6 px-4 sm:gap-8 md:grid-cols-3">
-      <div>
-        <img src="assets/logo.webp" alt="LSK Motos" width="1700" height="1180" loading="lazy" class="-ml-5 h-auto w-44 sm:-ml-8 sm:w-64">
-        <p class="mt-2 text-nevoa">Peças e acessórios para Honda CG Titan, Fan e Start.</p>
+  <footer id="contato" class="rodape">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="rodape-grade">
+        <div class="rodape-marca">
+          <img src="assets/logo.webp" alt="LSK Motos" width="1700" height="1180" loading="lazy" class="rodape-logo">
+          <p>Peças e acessórios para Honda CG Titan, Fan e Start.</p>
+          <div class="rodape-canais">
+            <a class="rodape-canal rodape-zap" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+o+endereço+e+o+horário+da+loja">
+              <svg class="h-5 w-5 shrink-0" aria-hidden="true"><use href="#i-zap"/></svg>WhatsApp da loja
+            </a>
+            <a class="rodape-canal" target="_blank" rel="noopener" href="https://www.instagram.com/lskmotos/">
+              <svg class="h-5 w-5 shrink-0" aria-hidden="true"><use href="#i-insta"/></svg>Instagram @lskmotos
+            </a>
+          </div>
+        </div>
+        <nav aria-label="Rodapé">
+          <h2>Navegue</h2>
+          <ul>
+            <li><a href="#topo">Início</a></li>
+            <li><a href="#categorias">Peças</a></li>
+            <li><a href="#ofertas">Ofertas</a></li>
+            <li><a href="#como-comprar">Como comprar</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Loja e horário</h2>
+          <!-- TODO: troque os X pelo endereço e horário confirmados pela loja -->
+          <address>Rua XXX, nº XXX, CEP XXXXX-XXX<br>Colombo, PR</address>
+          <p>Horário: XXh às XXh</p>
+          <p>Atendimento a partir das 8h. Confirme o horário do dia.</p>
+          <p>Entregas por motoboy em Curitiba e região.</p>
+        </div>
+        <div>
+          <h2>Pagamento</h2>
+          <!-- TODO: formas de pagamento aceitas -->
+          <p>Formas de pagamento: XXX</p>
+        </div>
       </div>
-      <div>
-        <h2 class="font-bold">Loja e horário</h2>
-        <!-- Substitua pelo endereço completo e horários confirmados -->
-        <p class="mt-2 text-nevoa">Colombo, PR. Peça o endereço de retirada no WhatsApp.</p>
-        <p class="text-nevoa">Atendimento a partir das 8h. Confirme o horário do dia.</p>
-        <p class="text-nevoa">Entregas por motoboy em Curitiba e região.</p>
-      </div>
-      <div>
-        <h2 class="font-bold">Canais oficiais</h2>
-        <ul class="mt-2 space-y-1">
-          <li><a class="text-azul hover:underline" target="_blank" rel="noopener" href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+o+endereço+e+o+horário+da+loja">WhatsApp da loja</a></li>
-          <li><a class="text-azul hover:underline" target="_blank" rel="noopener" href="https://www.instagram.com/lskmotos/">Instagram @lskmotos</a></li>
-        </ul>
+
+      <div class="rodape-base">
+        <!-- TODO: razão social e CNPJ -->
+        <div class="rodape-legal">
+          <p>© 2026 LSK Motos</p>
+          <p>Razão Social XXX</p>
+          <p>CNPJ XX.XXX.XXX/XXXX-XX</p>
+        </div>
+        <p>Honda e CG são marcas da Honda. A LSK Motos é uma loja independente de peças e acessórios.</p>
       </div>
     </div>
-    <p class="mx-auto mt-10 max-w-6xl px-4 text-sm text-nevoa">Honda e CG são marcas da Honda. A LSK Motos é uma loja independente de peças e acessórios.</p>
   </footer>
 
-  <div class="fixed right-3 z-50 flex items-center gap-2 sm:right-4 sm:gap-3" style="bottom: calc(1rem + env(safe-area-inset-bottom))">
-    <a class="btn-insta flex h-12 w-12 items-center justify-center rounded-full text-white shadow-xl shadow-black/60 transition hover:scale-105 sm:h-16 sm:w-16"
-       href="https://www.instagram.com/lskmotos/" target="_blank" rel="noopener" aria-label="Ver o Instagram da LSK Motos">
-      <svg class="h-7 w-7 sm:h-9 sm:w-9" aria-hidden="true"><use href="#i-insta"/></svg>
-    </a>
-    <a class="flex h-12 w-12 items-center justify-center rounded-full bg-zap text-black shadow-xl shadow-black/60 transition hover:scale-105 sm:h-16 sm:w-16"
-       target="_blank" rel="noopener" aria-label="Falar com a LSK Motos no WhatsApp"
-       href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+consultar+peças+para+minha+CG">
-      <svg class="h-7 w-7 sm:h-9 sm:w-9" aria-hidden="true"><use href="#i-zap"/></svg>
-    </a>
-  </div>
+  <a class="fixed right-3 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-zap text-black shadow-xl shadow-black/60 transition hover:scale-105 sm:right-4 sm:h-16 sm:w-16"
+     style="bottom: calc(1rem + env(safe-area-inset-bottom))" target="_blank" rel="noopener" aria-label="Falar com a LSK Motos no WhatsApp"
+     href="https://wa.me/554195472199?text=Olá!+Vim+pelo+site+e+quero+consultar+peças+para+minha+CG">
+    <svg class="h-7 w-7 sm:h-9 sm:w-9" aria-hidden="true"><use href="#i-zap"/></svg>
+  </a>
 
   <script src="js/entrada-logo.js" defer></script>
   <script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js" defer></script>

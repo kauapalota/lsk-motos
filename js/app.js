@@ -24,6 +24,7 @@ function atualizarBarra() {
   const agora = Number(partes.hour) * 60 + Number(partes.minute);
   const min = h => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };
   const el = document.getElementById('barra-texto');
+  if (!el) return;                       /* versão sem a faixa do topo */
 
   if (!LOJA.diasDeEntrega.includes(dia)) {
     el.textContent = 'Hoje não há saída de motoboy. Chame no WhatsApp e reserve sua peça.';
@@ -403,7 +404,7 @@ if (ctaModelo && ctaPeca && ctaZap) {
     ].join(','))];
     /* a logo do topo tem a própria entrada (explosão, em estilo.css) */
     const blocos = todos.filter(el => !el.classList.contains('logo-explode') && !todos.some(outro => outro !== el && outro.contains(el)));
-    const olho = new IntersectionObserver(entradas => {
+    const surgir = (entradas, olho) => {
       entradas.filter(e => e.isIntersecting || e.boundingClientRect.top < 0).forEach((e, i) => {
         const el = e.target;
         const atraso = Math.min(i, 5) * 95;
@@ -413,8 +414,11 @@ if (ctaModelo && ctaPeca && ctaZap) {
         /* ao terminar, o bloco volta ao normal para não atrapalhar os efeitos de passar o mouse */
         setTimeout(() => { el.classList.remove('surge', 'entrou'); el.style.removeProperty('--atraso'); }, atraso + 1250);
       });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    blocos.forEach(el => { el.classList.add('surge'); olho.observe(el); });
+    };
+    const olho = new IntersectionObserver(surgir, { rootMargin: '0px 0px -8% 0px' });
+    /* a primeira tela cabe inteira: o que está nela aparece mesmo encostado na borda de baixo */
+    const olhoTopo = new IntersectionObserver(surgir);
+    blocos.forEach(el => { el.classList.add('surge'); (el.closest('.heroi') ? olhoTopo : olho).observe(el); });
   }
 
   /* 3. No computador, as fotos do topo se movem em velocidades diferentes */
