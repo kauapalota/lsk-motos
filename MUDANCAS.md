@@ -2,6 +2,14 @@
 
 A mais recente fica no topo.
 
+## 05/12/2026, vitormatheusrt
+- Página mais rápida, principalmente no celular, sem mudar textos nem seções.
+- Celular: a logo aparece na hora, com um pulso curto (a entrada completa continua no computador). Textos e fotos da primeira tela não "surgem" mais, no celular e no computador.
+- Imagens com versões menores para o celular (`assets/`), ícone da aba mais leve e prioridade de carregamento só na foto do topo.
+- O CSS agora vai dentro do `index.html`. Depois de mudar `css/estilo.css`, rode `ferramentas/montar-css.ps1`; depois de trocar uma foto, rode `ferramentas/gerar-imagens.py` (explicado no `AGENTS.md`).
+- Rolagem suave (Lenis) carregada só no computador; passos apagados de "Três passos" mais legíveis; halo do botão de estoque e círculos dos passos refeitos para não pesar.
+- Também em `js/app.js`, `js/entrada-logo.js`, `css/estilo.css` e `ferramentas/gerar-css.ps1`.
+
 ## 05/12/2026, kauapalota
 - Faixa do topo com o mesmo texto, agora em azul-escuro combinando com o site.
 - Primeira tela ajustada à altura da janela, no computador e no celular (`index.html` e `css/estilo.css`).

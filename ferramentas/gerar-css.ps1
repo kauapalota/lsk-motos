@@ -11,6 +11,8 @@ $edge = @("${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe", "$en
 if (-not $edge) { throw 'Microsoft Edge nao encontrado.' }
 
 $html = [IO.File]::ReadAllText((Join-Path $Projeto 'index.html'))
+# o CSS que fica dentro do index.html nao conta como uso de classe
+$html = [regex]::Replace($html, '<style[\s\S]*?</style>', '')
 # toda palavra do index.html vira candidata a classe; o Tailwind so gera CSS das que existem
 $palavras = [regex]::Split($html, '[\s"''`<>]+') | Where-Object { $_ -match '^[!-~]{1,120}$' } | Sort-Object -Unique
 $config = [IO.File]::ReadAllText((Join-Path $Projeto 'tailwind.config.js')) -replace 'module\.exports\s*=', 'tailwind.config ='
@@ -30,6 +32,7 @@ try {
   $saida = Join-Path $Projeto 'css\tailwind.css'
   [IO.File]::WriteAllText($saida, $cabeca + $css.Trim() + "`n", (New-Object Text.UTF8Encoding $false))
   "css/tailwind.css gerado ($([Math]::Round((Get-Item $saida).Length / 1KB)) KB)."
+  & (Join-Path $PSScriptRoot 'montar-css.ps1') -Projeto $Projeto
 } finally {
   Start-Sleep -Milliseconds 500
   Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue

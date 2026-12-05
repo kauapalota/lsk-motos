@@ -1,9 +1,10 @@
 /* Entrada da logo do topo: as letras chegam, a tinta se espalha de trás delas com respingos
    e depois escorre (as gotas ficam em app.js). Desenha num <canvas> só durante a abertura.
+   Só no computador: no celular a logo aparece na hora, com um pulso feito em CSS.
    Se algo falhar, a logo aparece normalmente. */
 (function () {
   const caixa = document.querySelector('.logo-explode');
-  if (!caixa || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!caixa || matchMedia('(max-width: 767px), (prefers-reduced-motion: reduce)').matches) return;
 
   /* app.js lê daqui o relógio da entrada, para as gotas escorrerem na hora certa */
   const estado = window.entradaLogo = { inicio: null, cancelada: false };
@@ -18,6 +19,7 @@
   const ctx = tela && tela.getContext('2d');
   if (!ctx || !letras || scrollY > 200) return desistir();
 
+  letras.src = letras.dataset.src;       /* sem src no HTML, o celular não baixa as camadas */
   const tinta = new Image();
   tinta.src = 'assets/logo-hero-tinta.webp';
   const limite = new Promise((_, falhou) => setTimeout(falhou, 1800));

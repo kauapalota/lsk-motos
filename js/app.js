@@ -54,21 +54,22 @@ setInterval(atualizarBarra, 60000);
 
   function desenhar() {
     agendado = false;
-    const inicio = centro(marcos[0]);
-    const tamanho = centro(marcos[marcos.length - 1]) - inicio;
+    const centros = marcos.map(centro);      /* lê tudo antes de mudar a página */
+    const inicio = centros[0];
+    const tamanho = centros[centros.length - 1] - inicio;
     const linha = innerHeight * 0.65;        /* ponto da tela onde a linha "chega" */
     const p = Math.min(1, Math.max(0, (linha - inicio) / tamanho));
     trilho.style.height = tamanho + 'px';
     trilho.style.bottom = 'auto';
     cheio.style.clipPath = `inset(0 0 ${(1 - p) * 100}% 0)`;
-    marcos.forEach(m => m.classList.toggle('aceso', centro(m) <= linha + 1));
+    marcos.forEach((m, i) => m.classList.toggle('aceso', centros[i] <= linha + 1));
   }
   const pedir = () => { if (!agendado) { agendado = true; requestAnimationFrame(desenhar); } };
   passos.classList.add('anima');
   addEventListener('scroll', pedir, { passive: true });
   addEventListener('resize', pedir);
   addEventListener('load', pedir);
-  desenhar();
+  pedir();
 })();
 
 if (FOTOS_CLIENTES.length) {
@@ -375,8 +376,8 @@ if (ctaModelo && ctaPeca && ctaZap) {
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  /* 1. Rolagem com inércia (no celular continua a rolagem natural do aparelho) */
-  if (window.Lenis) {
+  /* 1. Rolagem com inércia, só no computador: a biblioteca nem é baixada no celular */
+  function inercia() {
     const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.95 });
     const quadro = t => { lenis.raf(t); requestAnimationFrame(quadro); };
     requestAnimationFrame(quadro);
@@ -392,18 +393,22 @@ if (ctaModelo && ctaPeca && ctaZap) {
       history.pushState(null, '', '#' + id);
     }));
   }
+  if (matchMedia('(min-width: 1024px) and (pointer: fine)').matches) {
+    const biblioteca = document.createElement('script');
+    biblioteca.src = 'https://unpkg.com/lenis@1.3.30/dist/lenis.min.js';
+    biblioteca.onload = inercia;
+    document.body.append(biblioteca);
+  }
 
   /* 2. Blocos surgem em sequência quando chegam na tela */
   if ('IntersectionObserver' in window) {
     const todos = [...document.querySelectorAll([
-      'main > section.aurora > div > div:first-child > *',
-      'main > section.aurora > div > div:last-child',
       'main h2', 'main h2 + p', 'main article', '#categorias > div > a',
       'main > section > div.aurora', '#como-comprar details',
       'main > section:last-of-type > div'
     ].join(','))];
-    /* a logo do topo tem a própria entrada (explosão, em estilo.css) */
-    const blocos = todos.filter(el => !el.classList.contains('logo-explode') && !todos.some(outro => outro !== el && outro.contains(el)));
+    /* a primeira tela não entra na lista: ela aparece de imediato */
+    const blocos = todos.filter(el => !el.closest('.heroi') && !todos.some(outro => outro !== el && outro.contains(el)));
     const surgir = (entradas, olho) => {
       entradas.filter(e => e.isIntersecting || e.boundingClientRect.top < 0).forEach((e, i) => {
         const el = e.target;
@@ -416,9 +421,7 @@ if (ctaModelo && ctaPeca && ctaZap) {
       });
     };
     const olho = new IntersectionObserver(surgir, { rootMargin: '0px 0px -8% 0px' });
-    /* a primeira tela cabe inteira: o que está nela aparece mesmo encostado na borda de baixo */
-    const olhoTopo = new IntersectionObserver(surgir);
-    blocos.forEach(el => { el.classList.add('surge'); (el.closest('.heroi') ? olhoTopo : olho).observe(el); });
+    blocos.forEach(el => { el.classList.add('surge'); olho.observe(el); });
   }
 
   /* 3. No computador, as fotos do topo se movem em velocidades diferentes */

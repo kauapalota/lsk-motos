@@ -10,6 +10,8 @@ A pessoa não precisa repetir estas regras. Uma mensagem curta, como "aumente o 
   - Com Node: `npx tailwindcss@3 -c tailwind.config.js -i ferramentas/entrada.css -o css/tailwind.css --minify`
   - No Windows, sem Node: `powershell -ExecutionPolicy Bypass -File ferramentas\gerar-css.ps1`
 - Os estilos personalizados ficam em `css/estilo.css` e os scripts em `js/app.js`.
+- O CSS vai **dentro** do `index.html` (entre `css:inicio` e `css:fim`), para a página abrir mais rápido. Não edite esse trecho: depois de mudar `css/estilo.css`, rode `powershell -ExecutionPolicy Bypass -File ferramentas\gerar-css.ps1` ou, só para estilos personalizados, `ferramentas\montar-css.ps1`. Se usar o `npx`, rode o `montar-css.ps1` em seguida.
+- As fotos têm versões menores para o celular. Depois de trocar uma imagem em `assets/`, rode `python ferramentas/gerar-imagens.py`.
 - As logos do site são imagens WebP (`assets/logo-hero.webp`, `logo-marca.webp`, `logo.webp`). As gotas animadas da logo do topo são desenhadas pelo script em `js/app.js`.
 - A `main` é o site publicado: https://kauapalota.github.io/lsk-motos/
 - `kauapalota` (dono) e `vitormatheusrt` (colaborador) fazem commit e push direto na `main`. Não é preciso criar ramificação nem Pull Request.
